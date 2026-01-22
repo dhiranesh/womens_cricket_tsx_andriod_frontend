@@ -4,6 +4,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import MatchDetails from "./pages/MatchDetails";
+import AnnaUniversity from "./pages/AnnaUniversity";
+import KSRCT from "./pages/KSRCT";
 import Schedule from "./pages/Schedule";
 import Venue from "./pages/Venue";
 import Teams from "./pages/Teams";
@@ -62,6 +65,9 @@ const App = () => (
             <Route path="/about" element={<About />} />
             <Route path="/committee" element={<Committee />} />
             <Route path="/more" element={<More />} />
+            <Route path="/anna-university" element={<AnnaUniversity />} />
+            <Route path="/ksrct" element={<KSRCT />} />
+            <Route path="/match/:id" element={<MatchDetails />} />
 
             {/* Admin Routes */}
             <Route path="/admin/login" element={<AdminLogin />} />
