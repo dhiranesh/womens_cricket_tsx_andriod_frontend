@@ -41,7 +41,7 @@ If you have this project on GitHub:
     npm install gh-pages --save-dev
     ```
 4.  Add these scripts to `package.json`:
-    ```json
+    ```bash
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
     ```
@@ -49,6 +49,28 @@ If you have this project on GitHub:
     ```bash
     npm run deploy
     ```
+
+## Build Android APK (Windows)
+If you restored Android platform support with Capacitor and have the Android project under the `android/` folder, follow these steps to open the project in Android Studio and generate a signed APK:
+
+1.  Ensure you have Node.js, npm, Java JDK, and Android Studio installed, and the `ANDROID_HOME` / SDK tools are set up.
+2.  From your project root (where `package.json` lives) run:
+    ```powershell
+    npm install
+    npm run build
+    npm run android
+    ```
+    - `npm run android` will run `npx cap open android` which opens the native Android project in Android Studio.
+3.  In Android Studio: File > Sync Project with Gradle Files (if prompted).
+4.  To produce a signed APK or AAB: Build > Generate Signed Bundle / APK...
+    - Follow the wizard to create or select a signing key (keystore), choose release, and finish.
+5.  The final artifact (APK/AAB) will be inside the Android project's `app/build/outputs/` folder.
+
+Notes:
+- If `npx cap open android` fails, make sure `@capacitor/cli` and `@capacitor/android` are installed and that the `android/` folder exists and contains a Gradle project.
+- If you prefer command-line signing and building, you can run Gradle commands from the `android/` folder, but Android Studio is the recommended flow for first-time builds.
+
+---
 
 ## Important Verification
 Before deploying, double-check that your Google Maps links and other data are correct by running:

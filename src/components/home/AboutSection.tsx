@@ -11,14 +11,9 @@ export default function AboutSection() {
 
             <Card className="bg-white/50 backdrop-blur-sm border-blue-100 shadow-sm relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-blue-100 rounded-full blur-3xl -translate-y-16 translate-x-16 opacity-50 pointer-events-none"></div>
-                <CardHeader>
-                    <CardTitle className="text-xl text-blue-900">South Zone Inter-University Women's Cricket Tournament 2026</CardTitle>
-                </CardHeader>
                 <CardContent className="space-y-4 text-slate-700 leading-relaxed relative z-10">
                     <p>
-                        We are proud to host the prestigious South Zone Inter-University Women's Cricket Tournament at
-                        <strong className="text-blue-700"> K.S. Rangasamy College of Technology (KSRCT)</strong>.
-                        This tournament brings together the finest women cricketers from universities across South India to compete for glory and showcase their talent on a grand stage.
+                        The South Zone Inter-University Women’s Cricket Tournament is being hosted, bringing together women cricketers from universities across South India. The event is being conducted to promote sportsmanship, teamwork, and competitive excellence. It provides a valuable platform for athletes to showcase their skills, gain exposure, and compete at a high level, fostering unity and the spirit of the game across the region.
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
@@ -44,10 +39,9 @@ export default function AboutSection() {
                             </div>
                         </div>
                     </div>
-
-
-                </CardContent>
+                 </CardContent>
             </Card>
         </section>
+        
     );
 }
