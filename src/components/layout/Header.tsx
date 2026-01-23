@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
 const menuItems = [
-  { label: "About Tournament", path: "/about" },
+  { label: "Tourist Attractions", path: "/discover" },
   { label: "Organizing Committee", path: "/committee" },
   { label: "Match Schedule", path: "/schedule" },
   { label: "Results & Points", path: "/results" },

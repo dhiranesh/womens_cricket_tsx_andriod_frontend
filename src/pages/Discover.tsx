@@ -25,38 +25,65 @@ const places = [
     },
     {
         id: 3,
+        name: "Yercaud",
+        location: "Salem District, Tamil Nadu",
+        image: "/yercaud.jpg",
+        timings: "Always Open",
+        description: "A popular hill station known for its pleasant climate and natural beauty, featuring attractions like Yercaud Lake, Lady's Seat, and botanical gardens.",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Yercaud+Tamil+Nadu"
+    },
+    {
+        id: 4,
+        name: "Bhavani Kooduthurai",
+        location: "Bhavani, Erode, Tamil Nadu",
+        image: "/bhavani_kooduthurai.jpg",
+        timings: "Morning: 6:00 AM – 1:00 PM\nEvening: 4:00 PM – 8:00 PM",
+        description: "The sacred confluence of Rivers Bhavani, Cauvery, and Amudha. A spiritually significant spot often called the Triveni Sangam of the South.",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Bhavani+Kooduthurai"
+    },
+    {
+        id: 5,
+        name: "Namakkal Anjaneyar Temple",
+        location: "Namakkal, Tamil Nadu",
+        image: "/namakkal_anjaneyar.jpg",
+        timings: "Morning: 6:30 AM – 1:00 PM\nEvening: 4:30 PM – 9:00 PM",
+        description: "A renowned Digambara Anjaneyar temple featuring a colossal 18-foot tall Hanuman statue carved from a single stone, standing open to the sky.",
+        mapLink: "https://www.google.com/maps/search/?api=1&query=Namakkal+Anjaneyar+Temple"
+    },
+    {
+        id: 6,
         name: "VOC Park",
         location: "VOC Park & Zoo, Erode, Tamil Nadu, India",
-        image: "https://thumbs.dreamstime.com/b/erode-park-place-tamil-nadu-voc-56395219.jpg",
+        image: "/voc_park.jpg",
         timings: "Morning: 9:00 AM – 1:00 PM\nEvening: 3:00 PM – 6:30 PM\n(Closed on Tuesdays)",
         description: "A popular recreational park and zoo in Erode featuring diverse flora and fauna, perfect for family outings and nature enthusiasts.",
         mapLink: "https://www.google.com/maps/search/?api=1&query=VOC+Park+Zoo+Erode+Tamil+Nadu"
     },
     {
-        id: 4,
+        id: 7,
         name: "Vellode Bird Sanctuary",
         location: "Vadamugam Vellode, Tamil Nadu 638112",
-        image: "https://dc-cdn.s3-ap-southeast-1.amazonaws.com/dc-Cover-rv3bk3gsdtd60ldvrug8ja9qi0-20160804020657.Medi.jpeg",
+        image: "/vellode_bird.jpg",
         timings: "Daily: 9:00 AM – 5:00 PM",
-        description: "A serene bird sanctuary home to diverse avian species, offering peaceful nature walks and excellent bird watching opportunities.",
+        description: "A serene bird sanctuary spread over 77 acres, home to diverse avian species. An ideal spot for bird watching and nature photography.",
         mapLink: "https://www.google.com/maps/search/?api=1&query=Vellode+Bird+Sanctuary+Vadamugam+Tamil+Nadu"
     },
     {
-        id: 5,
+        id: 8,
         name: "Sathyamangalam Wildlife Sanctuary",
         location: "Nature preserve in Talamalai R.F., Tamil Nadu",
-        image: "https://media.assettype.com/newsgram%2Fimport%2Fwp-content%2Fuploads%2F2022%2F04%2Ftiger.jpg?w=480&auto=format%2Ccompress&fit=max",
+        image: "/sathyamangalam.jpg",
         timings: "Daily: 6:00 AM – 6:00 PM",
-        description: "A vast wildlife sanctuary known for its rich biodiversity, home to elephants, tigers, and various wildlife species in their natural habitat.",
+        description: "A significant tiger reserve and wildlife sanctuary known for its rich biodiversity, housing elephants, tigers, leopards, and other wildlife in their natural habitat.",
         mapLink: "https://www.google.com/maps/search/?api=1&query=Sathyamangalam+Wildlife+Sanctuary+Tamil+Nadu"
     },
     {
-        id: 6,
+        id: 9,
         name: "Bhavanisagar Dam",
         location: "Bhavanisagar, Erode, Tamil Nadu, India",
-        image: "https://img.dailythanthi.com/Articles/2020/Aug/202008191213087147_Inhabits-3-districts-Today-the-Bhavani-Sagar-Dam-is-66_SECVPF.gif",
+        image: "/bhavanisagar_dam.jpg",
         timings: "Daily: 8:30 AM – 5:30 PM",
-        description: "A major dam across the Bhavani River, offering scenic views and a peaceful environment for visitors and nature lovers.",
+        description: "One of the world's largest earthen dams constructed across the Bhavani River. The adjacent park and garden offer a scenic environment for visitors.",
         mapLink: "https://www.google.com/maps/search/?api=1&query=Bhavanisagar+Dam+Erode+Tamil+Nadu"
     },
 ];
@@ -64,64 +91,62 @@ const places = [
 const Discover = () => {
     return (
         <AppLayout>
-            <div className="p-4 space-y-4">
+            <div className="p-4 space-y-4 max-w-7xl mx-auto">
                 <div className="flex items-center gap-2 mb-2">
                     <MapPin className="h-6 w-6 text-primary" />
                     <h1 className="text-2xl font-bold text-foreground">Discover</h1>
                 </div>
 
                 <p className="text-muted-foreground text-sm mb-4">
-                    Explore local attractions and places of interest during your visit
+                    The venue is located close to several prominent tourist attractions in and around Tiruchengode, Erode, Salem, and Namakkal districts, which participating teams may visit during leisure time, subject to match schedules.
                 </p>
 
                 {/* Places List */}
-                <div className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {places.map((place) => (
-                        <Card key={place.id} className="glass-card overflow-hidden">
+                        <Card key={place.id} className="glass-card overflow-hidden h-full flex flex-col hover:shadow-lg transition-shadow">
                             {/* Place Image */}
-                            <div className="relative h-48 overflow-hidden">
+                            <div className="relative h-48 overflow-hidden shrink-0">
                                 <img
                                     src={place.image}
                                     alt={place.name}
-                                    className="w-full h-full object-cover"
+                                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
+                                    onError={(e) => {
+                                        const target = e.target as HTMLImageElement;
+                                        if (!target.src.includes("placeholder.svg")) {
+                                             target.src = "/placeholder.svg";
+                                        }
+                                    }}
                                 />
-                                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
-                                    <h2 className="text-lg font-bold text-white font-serif">
+                                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-12">
+                                    <h2 className="text-lg font-bold text-white font-serif leading-tight">
                                         {place.name}
                                     </h2>
                                 </div>
                             </div>
 
                             {/* Place Details */}
-                            <div className="p-4 space-y-3">
+                            <div className="p-4 space-y-3 flex flex-col flex-1">
                                 {/* Location */}
-                                <div className="flex items-start gap-3">
-                                    <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                                    <div className="flex-1">
-                                        <p className="text-sm text-muted-foreground">
-                                            {place.location}
-                                        </p>
-                                    </div>
+                                <div className="flex items-start gap-3 text-sm">
+                                    <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />
+                                    <span className="text-muted-foreground">{place.location}</span>
                                 </div>
 
                                 {/* Timing */}
-                                <div className="flex items-start gap-3">
-                                    <Clock className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
-                                    <div className="flex-1">
-                                        <p className="text-sm text-muted-foreground whitespace-pre-line">
-                                            {place.timings}
-                                        </p>
-                                    </div>
+                                <div className="flex items-start gap-3 text-sm">
+                                    <Clock className="h-4 w-4 text-green-600 mt-1 flex-shrink-0" />
+                                    <span className="text-muted-foreground whitespace-pre-line">{place.timings}</span>
                                 </div>
 
                                 {/* Description */}
-                                <p className="text-sm text-muted-foreground">
+                                <p className="text-sm text-foreground/80 leading-relaxed flex-1">
                                     {place.description}
                                 </p>
 
                                 {/* Directions Button */}
                                 <Button
-                                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+                                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground mt-4"
                                     asChild
                                 >
                                     <a
@@ -139,9 +164,9 @@ const Discover = () => {
                 </div>
 
                 {/* Info Note */}
-                <Card className="glass-card p-4 bg-blue-500/5 border-blue-500/20">
+                <Card className="glass-card p-6 bg-blue-500/5 border-blue-500/20 mt-8">
                     <p className="text-sm text-muted-foreground text-center">
-                        More places coming soon! Stay tuned for exciting local attractions.
+                        Teams are advised to plan visits without affecting match commitments, and any travel outside the venue shall be at the responsibility of the respective Universities.
                     </p>
                 </Card>
             </div>
