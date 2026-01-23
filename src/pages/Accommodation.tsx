@@ -1,7 +1,7 @@
 import AppLayout from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Building, MapPin, Clock, Wifi, Coffee, Phone, Navigation } from "lucide-react";
+import { Building, MapPin, Clock, Wifi, Coffee, Phone, Navigation, Info } from "lucide-react";
 
 const accommodations = [
   {
@@ -180,6 +180,22 @@ const Accommodation = () => {
             "All accommodation arrangements are systematically organized within the KSRCT campus, ensuring a safe, disciplined, and comfortable stay for all residents."
           </p>
         </div>
+
+        <Card className="p-5 bg-amber-500/10 border border-amber-500/20 backdrop-blur-sm rounded-xl">
+          <div className="flex items-start gap-3">
+            <Info className="h-5 w-5 text-amber-600 mt-1 flex-shrink-0" />
+            <div className="space-y-2">
+              <h3 className="font-bold text-lg text-foreground">Accommodation Instructions</h3>
+              <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/80">
+                <li><strong>Bedding Charges:</strong> A fee of Rs. 200/- per person per day is to be collected.</li>
+                <li><strong>Caution Deposit:</strong> A refundable deposit of Rs. 5,000/- is to be collected from the Team Manager at check-in.</li>
+                <li><strong>Payment:</strong> Payments are to be made via UPI or Cash to the local organizers.</li>
+                <li><strong>Security:</strong> Locks and keys are required to be brought by the teams.</li>
+                <li><strong>Receipts:</strong> Duly signed receipts will be issued for all payments.</li>
+              </ul>
+            </div>
+          </div>
+        </Card>
 
         <div className="space-y-8">
           <div>

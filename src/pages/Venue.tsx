@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import AppLayout from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MapPin, Navigation, Image as ImageIcon, Upload, Edit2, Trash2, Plus, Save, X } from "lucide-react";
+import { MapPin, Navigation, Image as ImageIcon, Upload, Edit2, Trash2, Plus, Save, X, Info } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -178,6 +178,20 @@ const Venue = () => {
             </Button>
           )}
         </div>
+
+        <Card className="p-5 bg-primary/5 border border-primary/20 backdrop-blur-sm rounded-xl mb-6">
+          <div className="flex items-start gap-3">
+            <Info className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+            <div className="space-y-2">
+              <h3 className="font-bold text-lg text-foreground">Venue Instructions</h3>
+              <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/80">
+                <li>Matches are to be played on matting wickets only.</li>
+                <li>Teams are required to report to their respective sessions at least 45 minutes before the scheduled start time.</li>
+                <li>Transportation from the accommodation venue to the match ground will be provided free of cost.</li>
+              </ul>
+            </div>
+          </div>
+        </Card>
 
         {/* Hidden File Input */}
         {isAdmin && (

@@ -62,10 +62,15 @@ const HeroBanner = () => {
               <CalendarDays className="w-4 h-4 md:w-5 md:h-5 text-yellow-400" />
               <span className="text-xs md:text-base font-medium tracking-wide">Jan 26 - Feb 02, 2026</span>
             </div>
-            <div className="flex items-center gap-3 text-white/95 bg-blue-900/40 backdrop-blur-md px-4 py-2 md:px-5 md:py-2.5 rounded-xl md:rounded-2xl border border-blue-500/30 hover:bg-blue-900/60 transition-colors shadow-lg shadow-black/10 w-fit">
-              <MapPin className="w-4 h-4 md:w-5 md:h-5 text-yellow-400" />
-              <span className="text-xs md:text-base font-medium tracking-wide">KSRCT, Tiruchengode</span>
-            </div>
+            <a 
+              href="https://maps.app.goo.gl/yLzZhXJ23XkQ2CA29" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 text-white/95 bg-blue-900/40 backdrop-blur-md px-4 py-2 md:px-5 md:py-2.5 rounded-xl md:rounded-2xl border border-blue-500/30 hover:bg-blue-900/60 transition-colors shadow-lg shadow-black/10 w-fit cursor-pointer group"
+            >
+              <MapPin className="w-4 h-4 md:w-5 md:h-5 text-yellow-400 group-hover:scale-110 transition-transform" />
+              <span className="text-xs md:text-base font-medium tracking-wide group-hover:underline decoration-yellow-400/50 underline-offset-4">KSRCT, Tiruchengode</span>
+            </a>
           </div>
 
           {/* Stats */}

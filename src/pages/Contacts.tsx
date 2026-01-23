@@ -4,32 +4,35 @@ import { Phone } from "lucide-react";
 
 const organizingCommittee = [
   {
-    name: "Dr. K. Rangasamy",
-    role: "Tournament Director",
-    phone: "+91 98765 00001",
-    email: "director@ksrct.ac.in",
+    name: "Dr. B. Balakumaran",
+    role: "Organizing Secretary (Secretary, Anna University Sports Board)",
+    phone: "94440 36313, 83001 69313",
+    email: "ausb@annauniv.edu, secretaryausb@annauniv.edu",
   },
   {
-    name: "Prof. M. Sakthivel",
-    role: "Sports Officer",
-    phone: "+91 98765 00002",
-    email: "sports@ksrct.ac.in",
+    name: "Dr. A. Karthik",
+    role: "Accommodation Committee (Hostel Stay & Bedding)",
+    phone: "97891 11450",
   },
   {
-    name: "Dr. P. Nirmala",
-    role: "Accommodation In-charge",
-    phone: "+91 98765 00003",
-    email: "accommodation@ksrct.ac.in",
+    name: "Mr. K. Yuvaraj",
+    role: "Accommodation Committee (Hostel Stay & Bedding)",
+    phone: "63697 16179",
   },
   {
-    name: "Mr. R. Senthil",
-    role: "Transport In-charge",
-    phone: "+91 98765 00004",
+    name: "Dr. S. Poornima",
+    role: "Accommodation Committee (Hostel Stay & Bedding)",
+    phone: "99946 25815",
   },
   {
-    name: "Mrs. S. Lakshmi",
-    role: "Food In-charge",
-    phone: "+91 98765 00005",
+    name: "Mr. M.R. Sibi",
+    role: "Transport Committee (Pick-up from Railway Station/Bus Stand)",
+    phone: "99949 20190",
+  },
+    {
+    name: "Mr. K. Mohan",
+    role: "Transport Committee (Pick-up from Railway Station/Bus Stand)",
+    phone: "63830 54401",
   },
 ];
 

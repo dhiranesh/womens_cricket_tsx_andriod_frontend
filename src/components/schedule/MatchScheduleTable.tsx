@@ -52,7 +52,7 @@ const MatchScheduleTable = () => {
                             <TableRow className="bg-muted/50 hover:bg-muted/50">
                                 <TableHead className="hf-cell min-w-[100px] font-bold text-primary">Dates</TableHead>
                                 <TableHead className="hf-cell font-bold text-primary">Session</TableHead>
-                                <TableHead className="hf-cell text-center font-bold text-foreground">KSR<br />G1</TableHead>
+                                <TableHead className="hf-cell text-center font-bold text-foreground">KSRCT<br />G1</TableHead>
                                 <TableHead className="hf-cell text-center font-bold text-foreground">SPB<br />G2</TableHead>
                                 <TableHead className="hf-cell text-center font-bold text-foreground">BHARATH<br />G3</TableHead>
                                 <TableHead className="hf-cell text-center font-bold text-foreground">SANMUGA<br />G4</TableHead>
