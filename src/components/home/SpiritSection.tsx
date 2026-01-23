@@ -39,19 +39,19 @@ const SpiritSection = () => {
               {[
                 { 
                   title: "Upholding Sportsmanship", 
-                  text: "True victory lies in fair play. We earnestly solicit the cooperation of all players and officials to uphold the noble spirit of cricket, fostering an atmosphere of mutual respect and integrity throughout the tournament." 
+                  text: "We solicit the esteemed cooperation of all teams to ensure every match is played in the true spirit of the game." 
                 },
                 { 
                   title: "Professional Standards", 
-                  text: "To ensure the highest level of competitive integrity, the tournament is technically supported by official umpires and scorers from the Tamil Nadu Cricket Association (TNCA). Their expertise guarantees that every match adheres to professional cricketing standards." 
+                  text: "Technical support provided by Tamil Nadu Cricket Association Officials guarantees professional standards throughout the event." 
                 },
                 { 
                   title: "Cultural Exploration", 
-                  text: "Beyond the boundary, immerse yourself in the rich heritage of the Kongu region. We encourage teams to visit the majestic Ardhanareeswarar Temple, a beacon of ancient Dravidian architecture, and unwind at the scenic Kodiveri Dam, offering a perfect retreat into nature's tranquility." 
+                  text: "Discover the region's rich history with suggested visits to landmarks like the ancient Ardhanareeswarar Temple and scenic Kodiveri Dam." 
                 },
                 { 
                   title: "Quality Infrastructure", 
-                  text: "Our grounds are equipped with professionally prepared matting wickets designed to offer a balanced contest between bat and ball. We exclusively utilize premium 4-piece cricket balls, specifically SF Yarker and SG, ensuring an international-quality gameplay experience." 
+                  text: "Experience premier gameplay on well-prepared matting wickets using high-quality 4-piece cricket balls (SF Yarker and SG)." 
                 }
               ].map((item, index) => (
                 <li key={index} className="flex items-start gap-3">
