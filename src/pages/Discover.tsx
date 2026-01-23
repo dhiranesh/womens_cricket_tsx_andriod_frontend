@@ -102,15 +102,15 @@ const Discover = () => {
                 </p>
 
                 {/* Places List */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="space-y-6">
                     {places.map((place) => (
-                        <Card key={place.id} className="glass-card overflow-hidden h-full flex flex-col hover:shadow-lg transition-shadow">
+                        <Card key={place.id} className="glass-card overflow-hidden flex flex-col md:flex-row hover:shadow-lg transition-shadow bg-white/50 backdrop-blur-md">
                             {/* Place Image */}
-                            <div className="relative h-48 overflow-hidden shrink-0">
+                            <div className="relative w-full md:w-80 lg:w-96 shrink-0 h-64 md:h-auto">
                                 <img
                                     src={place.image}
                                     alt={place.name}
-                                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
+                                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
                                     onError={(e) => {
                                         const target = e.target as HTMLImageElement;
                                         if (!target.src.includes("placeholder.svg")) {
@@ -118,46 +118,49 @@ const Discover = () => {
                                         }
                                     }}
                                 />
-                                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-12">
-                                    <h2 className="text-lg font-bold text-white font-serif leading-tight">
-                                        {place.name}
-                                    </h2>
-                                </div>
                             </div>
 
                             {/* Place Details */}
-                            <div className="p-4 space-y-3 flex flex-col flex-1">
-                                {/* Location */}
-                                <div className="flex items-start gap-3 text-sm">
-                                    <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />
-                                    <span className="text-muted-foreground">{place.location}</span>
-                                </div>
+                            <div className="p-6 flex flex-col flex-1 justify-center">
+                                <h2 className="text-xl md:text-2xl font-bold text-indigo-950 font-serif mb-3">
+                                    {place.name}
+                                </h2>
+                                
+                                <div className="space-y-3 mb-4">
+                                    {/* Location */}
+                                    <div className="flex items-start gap-2.5 text-sm md:text-base">
+                                        <MapPin className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                                        <span className="text-muted-foreground font-medium">{place.location}</span>
+                                    </div>
 
-                                {/* Timing */}
-                                <div className="flex items-start gap-3 text-sm">
-                                    <Clock className="h-4 w-4 text-green-600 mt-1 flex-shrink-0" />
-                                    <span className="text-muted-foreground whitespace-pre-line">{place.timings}</span>
+                                    {/* Timing */}
+                                    <div className="flex items-start gap-2.5 text-sm md:text-base">
+                                        <Clock className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+                                        <span className="text-muted-foreground whitespace-pre-line">{place.timings}</span>
+                                    </div>
                                 </div>
 
                                 {/* Description */}
-                                <p className="text-sm text-foreground/80 leading-relaxed flex-1">
+                                <p className="text-muted-foreground leading-relaxed flex-1 mb-6 text-sm md:text-base">
                                     {place.description}
                                 </p>
 
                                 {/* Directions Button */}
-                                <Button
-                                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground mt-4"
-                                    asChild
-                                >
-                                    <a
-                                        href={place.mapLink}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
+                                <div>
+                                    <Button
+                                        className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                                        asChild
                                     >
-                                        <Navigation className="h-4 w-4 mr-2" />
-                                        Get Directions
-                                    </a>
-                                </Button>
+                                        <a
+                                            href={place.mapLink}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            <Navigation className="h-4 w-4 mr-2" />
+                                            Get Directions
+                                        </a>
+                                    </Button>
+                                </div>
                             </div>
                         </Card>
                     ))}
