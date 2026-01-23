@@ -19,17 +19,17 @@ const SpiritSection = () => {
             </h2>
             <div className="h-1 w-20 bg-indigo-500 rounded-full mb-6"></div>
             <p className="text-gray-700 leading-relaxed text-lg">
-              In the vibrant visual provided, the dynamic landscape of the South Zone is artistically highlighted. The illustrious states of Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana are showcased, symbolizing the diverse yet united spirit of the participating universities. Through this tournament, a stage is set where geographical boundaries are transcended by the shared passion for cricket, and the finest athletic talent from these regions is brought together in Tiruchengode. The glowing borders in the image are seen as a representation of the burning competitive spirit that is carried by every team.
+              Reflecting the dynamic landscape of South India, this tournament unites the illustrious states of Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana. The glowing contours of our region symbolize the burning competitive spirit of every participating university. Here in Tiruchengode, geographical boundaries fade as a shared passion for cricket takes center stage, bringing together the finest athletic talent for a celebration of unity and excellence.
             </p>
           </div>
 
           <div className="p-6 bg-white/80 backdrop-blur-sm rounded-xl border border-indigo-100 shadow-sm">
             <h3 className="text-xl font-semibold text-indigo-900 mb-3">Official Welcome Note</h3>
-            <p className="text-gray-700 italic">
+            <p className="text-gray-700 italic font-medium">
               "A Warm Welcome to the South Zone Contingents"
             </p>
             <p className="text-gray-600 mt-2 text-sm leading-relaxed">
-              A prestigious and heartfelt welcome is extended to all the university teams arriving from the length and breadth of South India. The hosting privileges are exercised with great pride by Anna University and the K.S. Rangasamy College of Technology. The presence of every player and official is deeply valued. It is hoped that the hospitality of Tamil Nadu is enjoyed and that a memorable experience of camaraderie and competition is found within our campus.
+              Anna University and K.S. Rangasamy College of Technology are honored to host teams from across South India. We deeply value the presence of every player and official, dedicating ourselves to ensuring you enjoy the renowned hospitality of Tamil Nadu. May your time here be defined by memorable camaraderie and spirited competition.
             </p>
           </div>
 
@@ -37,10 +37,10 @@ const SpiritSection = () => {
             <h3 className="text-xl font-semibold text-indigo-900">Tournament Highlights</h3>
             <ul className="space-y-3">
               {[
-                { title: "Upholding Sportsmanship", text: "The esteemed cooperation of all teams is solicited to ensuring the tournament is conducted in the true spirit of sportsmanship." },
-                { title: "Professional Standards", text: "Technical support is being provided by Tamil Nadu Cricket Association Officials to ensure that professional standards are maintained throughout the event." },
-                { title: "Cultural Exploration", text: "Opportunities to explore the rich history of the region are made available. Visits to renowned landmarks, such as the ancient Ardhanareeswarar Temple and the scenic Kodiveri Dam, are suggested for teams during their leisure time." },
-                { title: "Quality Infrastructure", text: "Matches are to be played on well-prepared matting wickets, and high-quality 4-piece cricket balls (SF Yarker and SG) are to be utilized to ensure the best gameplay experience." }
+                { title: "Upholding Sportsmanship", text: "We solicit the esteemed cooperation of all teams to ensure every match is played in the true spirit of the game." },
+                { title: "Professional Standards", text: "Technical support provided by Tamil Nadu Cricket Association Officials guarantees professional standards throughout the event." },
+                { title: "Cultural Exploration", text: "Discover the region's rich history with suggested visits to landmarks like the ancient Ardhanareeswarar Temple and scenic Kodiveri Dam." },
+                { title: "Quality Infrastructure", text: "Experience premier gameplay on well-prepared matting wickets using high-quality 4-piece cricket balls (SF Yarker and SG)." }
               ].map((item, index) => (
                 <li key={index} className="flex items-start gap-3">
                   <div className="mt-1.5 h-2 w-2 rounded-full bg-orange-500 shrink-0" />
