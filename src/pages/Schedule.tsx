@@ -8,10 +8,19 @@ import FixturesView from "@/components/schedule/FixturesView";
 import MatchTimeView from "@/components/schedule/MatchTimeView";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus, Edit2, Trash2, Save, X } from "lucide-react";
+import { Plus, Edit2, Trash2, Save, X, FileText } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 // Extracted matches from user provided images
 import { MATCHES as upcomingMatches } from "@/data/scheduleData";
+import { TEAM_POOLS } from "@/data/teamsData";
 
 const Schedule = () => {
   // Data State
@@ -70,13 +79,15 @@ const Schedule = () => {
   return (
     <AppLayout>
       <div className="p-4 space-y-4 pb-20">
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center gap-2">
           <h1 className="text-2xl font-bold text-foreground">Match Schedule</h1>
-          {isAdmin && (
-            <Button onClick={handleAddNew} className="gap-2">
-              <Plus className="h-4 w-4" /> Add Match
-            </Button>
-          )}
+          <div className="flex gap-2 items-center">
+            {isAdmin && (
+              <Button onClick={handleAddNew} className="gap-2">
+                <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Add Match</span>
+              </Button>
+            )}
+          </div>
         </div>
 
         <Tabs defaultValue="match-time" className="w-full">
@@ -135,7 +146,20 @@ const Schedule = () => {
                           placeholder="Team 2"
                         />
                       </div>
-                      <div className="flex justify-end gap-2">
+                      <div className="space-y-2">
+                        <label className="text-xs font-medium text-muted-foreground">Match Winner</label>
+                        <select
+                          value={editForm.winner || ""}
+                          onChange={(e) => setEditForm({ ...editForm, winner: e.target.value })}
+                          className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          <option value="">Select Winner (Matches Pending)</option>
+                          <option value={editForm.team1}>{editForm.team1}</option>
+                          <option value={editForm.team2}>{editForm.team2}</option>
+                          <option value="Draw">Draw / No Result</option>
+                        </select>
+                      </div>
+                      <div className="flex justify-end gap-2 mt-4">
                         <Button size="sm" variant="outline" onClick={handleCancelEdit}><X className="h-4 w-4 mr-1" /> Cancel</Button>
                         <Button size="sm" onClick={handleSaveEdit}><Save className="h-4 w-4 mr-1" /> Save</Button>
                       </div>
@@ -155,7 +179,10 @@ const Schedule = () => {
                         <div className="flex justify-between items-center">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-lg shadow-inner">🏏</div>
-                            <span className="font-bold text-foreground">{match.team1}</span>
+                            <span className="font-bold text-foreground">
+                              {match.team1}
+                              {TEAM_POOLS[match.team1] && <span className="text-muted-foreground font-normal text-xs ml-1">({TEAM_POOLS[match.team1]})</span>}
+                            </span>
                           </div>
                           <span className="font-mono font-bold text-muted-foreground">-</span>
                         </div>
@@ -163,7 +190,10 @@ const Schedule = () => {
                         <div className="flex justify-between items-center">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-lg shadow-inner">🏏</div>
-                            <span className="font-bold text-foreground">{match.team2}</span>
+                            <span className="font-bold text-foreground">
+                              {match.team2}
+                              {TEAM_POOLS[match.team2] && <span className="text-muted-foreground font-normal text-xs ml-1">({TEAM_POOLS[match.team2]})</span>}
+                            </span>
                           </div>
                           <span className="font-mono font-bold text-muted-foreground">-</span>
                         </div>
@@ -176,7 +206,7 @@ const Schedule = () => {
           </TabsContent>
 
           <TabsContent value="match-time" className="space-y-3">
-            <MatchTimeView />
+            <MatchTimeView scheduleMatches={scheduleMatches} />
           </TabsContent>
 
           <TabsContent value="pools">

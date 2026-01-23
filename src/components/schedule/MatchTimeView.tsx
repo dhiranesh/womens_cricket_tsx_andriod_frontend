@@ -6,13 +6,32 @@ import { cn } from "@/lib/utils";
 import MatchScheduleTable from "@/components/schedule/MatchScheduleTable";
 
 import { MATCHES as FALLBACK_MATCHES, SESSIONS } from "@/data/scheduleData";
+import { TEAM_POOLS } from "@/data/teamsData";
 
-const MatchTimeView = () => {
-    // Load matches from localStorage or fallback
-    const [allMatches, setAllMatches] = useState<any[]>(() => {
+const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
+    // Load matches from localStorage or fallback if prop is not provided
+    const [localMatches, setLocalMatches] = useState<any[]>(() => {
         const saved = localStorage.getItem('schedule_matches_v2');
         return saved ? JSON.parse(saved) : FALLBACK_MATCHES;
     });
+
+    const allMatches = scheduleMatches || localMatches;
+
+    // Recursive function to resolve team name if it's a "Winner of Match X"
+    const resolveTeamName = (teamName: string): string => {
+        const winnerMatch = teamName.match(/Winner of Match (\d+)/i);
+        if (winnerMatch) {
+            const matchId = winnerMatch[1];
+            // Find the match. ID can be number or string like "44 (SF 1)"
+            const sourceMatch = allMatches.find(m => m.id.toString() === matchId || m.id === parseInt(matchId));
+
+            if (sourceMatch && sourceMatch.winner) {
+                // Recursively resolve in case the winner is also a placeholder (though unlikely)
+                return resolveTeamName(sourceMatch.winner);
+            }
+        }
+        return teamName;
+    };
 
     // Derive dates from matches
     const dates = Array.from(new Set(allMatches.map(m => m.date)));
@@ -133,13 +152,13 @@ const MatchTimeView = () => {
                                 </div>
                                 <div className="flex flex-col items-start gap-1 mt-2">
                                     <span className="font-bold text-foreground text-sm sm:text-base group-hover:text-primary transition-colors">
-                                        {match.team1}
+                                        {resolveTeamName(match.team1)} {TEAM_POOLS[resolveTeamName(match.team1)] && <span className="text-muted-foreground font-normal text-xs">({TEAM_POOLS[resolveTeamName(match.team1)]})</span>}
                                     </span>
                                     <span className="text-[10px] text-yellow-500 font-bold uppercase tracking-wide pl-1">
                                         vs
                                     </span>
                                     <span className="font-bold text-foreground text-sm sm:text-base group-hover:text-primary transition-colors">
-                                        {match.team2}
+                                        {resolveTeamName(match.team2)} {TEAM_POOLS[resolveTeamName(match.team2)] && <span className="text-muted-foreground font-normal text-xs">({TEAM_POOLS[resolveTeamName(match.team2)]})</span>}
                                     </span>
                                 </div>
                             </div>
