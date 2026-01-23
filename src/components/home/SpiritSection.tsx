@@ -61,17 +61,34 @@ const SpiritSection = () => {
           
           {/* Moving shine effect wrapper */}
           <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-             {/* The "randomly going through" animation effect - using a scanning overlay */}
+             {/* The "randomly going through" animation effect - using a wandering spotlight */}
             <motion.div 
-               className="absolute top-0 left-0 w-full h-[300%] bg-gradient-to-b from-transparent via-white/20 to-transparent pointer-events-none z-20"
-               animate={{ top: ["-100%", "100%"] }}
+               className="absolute w-32 h-32 bg-white/30 blur-3xl rounded-full z-20 pointer-events-none"
+               animate={{ 
+                 top: ["0%", "80%", "20%", "60%", "10%", "90%"],
+                 left: ["0%", "20%", "80%", "10%", "90%", "30%"],
+                 opacity: [0.3, 0.6, 0.3, 0.5, 0.2, 0.4]
+               }}
                transition={{ 
-                 duration: 8, 
+                 duration: 20, 
                  repeat: Infinity, 
                  ease: "linear",
-                 repeatType: "loop"
+                 repeatType: "mirror"
                }}
-               style={{ rotate: 15, scale: 1.5 }}
+            />
+            {/* Secondary random glimmer */}
+             <motion.div 
+               className="absolute w-20 h-20 bg-indigo-400/30 blur-2xl rounded-full z-20 pointer-events-none"
+               animate={{ 
+                 top: ["50%", "10%", "70%", "30%", "80%"],
+                 left: ["50%", "90%", "20%", "60%", "10%"],
+               }}
+               transition={{ 
+                 duration: 15, 
+                 repeat: Infinity, 
+                 ease: "easeInOut",
+                 repeatType: "mirror"
+               }}
             />
             
             <img 
