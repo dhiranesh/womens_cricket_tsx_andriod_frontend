@@ -2,112 +2,115 @@ import { useState, useEffect } from "react";
 import AppLayout from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { BookOpen, Trophy, Users, FileText, Shirt, BadgeIndianRupee, Gavel, Hammer, Home, MessageSquare, Edit2, Save, X } from "lucide-react";
+import { BookOpen, Trophy, Users, FileText, Shirt, BadgeIndianRupee, Gavel, Hammer, Home, MessageSquare, Edit2, Save, X, Bus, Coffee } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
 const INITIAL_RULES = [
   {
-    id: "governing",
+    id: "general",
+    icon: BookOpen,
+    title: "I. General Instructions - Registration & Reporting",
+    items: [
+      "Reporting: Participation in the Managers' Meeting is required on 26.01.2026.",
+      "Inauguration: Presence is requested for the Inaugural Function on 27.01.2026 at 7:00 AM.",
+      "University Flag: The University Flag is required to be brought by all participating universities for the Inaugural Function.",
+      "Team Composition: Teams must be accompanied by a Manager and a Coach.",
+      "Time Management: Teams are required to report to their respective sessions at least 45 minutes before the scheduled start time."
+    ]
+  },
+  {
+    id: "logistics",
+    icon: Home,
+    title: "I. General Instructions - Accommodation & Logistics",
+    items: [
+      "Venue: Accommodation for women players and officials will be arranged in the respective hostels of K.S. Rangasamy College of Technology.",
+      "Bedding Charges: A fee of Rs. 200/- per person per day is to be collected for bedding charges.",
+      "Caution Deposit: A Caution Deposit of Rs. 5,000/- is to be collected from the Team Manager at check-in, which will be refunded at check-out minus any deductions for damages.",
+      "Payment Mode: Payments are to be made via UPI or Cash to the local organizers.",
+      "Security: Locks and keys are required to be brought by the teams.",
+      "Check-in/Check-out: Accommodation will be provided one day prior to the match and must be vacated within 24 hours after the completion of the competition.",
+      "Receipts: Duly signed receipts are to be issued for accommodation charges and caution deposits."
+    ]
+  },
+  {
+    id: "transport",
+    icon: Bus,
+    title: "I. General Instructions - Transportation",
+    items: [
+      "Arrival: Pick-up arrangements from Erode Railway Station or Tiruchengode Bus Stand can be made upon prior request from the morning of 26.01.2026.",
+      "Charges: A sum of Rs. 1,500/- will be collected for one-way transportation from the station/bus stand to the venue.",
+      "Schedule: The travel schedule is requested to be informed well in advance to the Transport In-charge.",
+      "Match Transport: Transportation from the accommodation venue to the match ground will be provided free of cost."
+    ]
+  },
+  {
+    id: "food",
+    icon: Coffee,
+    title: "I. General Instructions - Food & Dining",
+    items: [
+      "Provision: Boarding arrangements have been made on a payment basis.",
+      "Tokens: Food tokens are to be obtained in advance at the venue.",
+      "Rates: Charges are fixed at Rs. 85/- for Breakfast, Rs. 130/- for Lunch, and Rs. 85/- for Dinner."
+    ]
+  },
+  {
+    id: "technical",
     icon: Gavel,
-    title: "1. Governing Rules",
+    title: "II. Rules & Regulations - Technical & Match Specifics",
     items: [
-      "The tournament is conducted strictly in accordance with the rules of the Association of Indian Universities (AIU).",
-      "Decisions taken by the AIU, match officials, and the Jury Committee are considered final and binding. No appeals are entertained beyond these decisions.",
-    ],
-  },
-  {
-    id: "eligibility",
-    icon: FileText,
-    title: "2. Eligibility & Documents (Mandatory)",
-    items: [
-      "Five copies of the Eligibility Proforma are required to be submitted by each team.",
-      "Attested copies of the following documents are required to be carried by each player:",
-      "University ID card",
-      "+2 / HSC / PUC mark sheet",
-      "Diploma / Degree provisional certificate",
-      "Current semester mark sheet",
-      "Aadhaar card",
-      "Bonafide certificate",
-      "DigiLocker ID",
-      "Failure to produce any one of the above documents may result in the disqualification of the player.",
-    ],
-  },
-  {
-    id: "reporting",
-    icon: Users,
-    title: "3. Reporting & Discipline",
-    items: [
-      "Teams are required to report on time.",
-      "Late reporting may lead to the team being scratched from the tournament.",
-      "Teams are required to report at least 45 minutes prior to the scheduled match time.",
-    ],
-  },
-  {
-    id: "dress",
-    icon: Shirt,
-    title: "4. Dress Code",
-    items: [
-      "The AIU-prescribed uniform is required to be worn by all players.",
-      "White clothing and white shoes are mandatory.",
-      "No relaxation or exception is permitted with respect to the dress code.",
-    ],
+      "Authority: The tournament is to be conducted strictly in accordance with the rules and regulations of the Association of Indian Universities (AIU), New Delhi.",
+      "Uniforms: Proper uniforms as prescribed by AIU (neat white clothing and white shoes) must be worn.",
+      "Match Format (Up to QF): Matches are to be played as 20 Overs.",
+      "Match Format (QF): Matches are to be played as 30 Overs.",
+      "Match Format (Semi-Finals+): Matches are to be played as 50 Overs.",
+      "Pitch: Matches are to be played on matting wickets only."
+    ]
   },
   {
     id: "fees",
     icon: BadgeIndianRupee,
-    title: "5. Fees & Payments",
+    title: "II. Rules & Regulations - Fees & Equipment",
     items: [
-      "An officiating fee of ₹2,500 per match per team is required to be paid.",
-      "Ball charges of ₹1,000 per match are applicable.",
-      "Only balls issued by the organizers are permitted for match play.",
-      "Proof of payment of the AIU Annual Subscription and Registration Fee is required to be submitted.",
-      "Participation is not permitted if the required fees are not paid.",
-    ],
+      "Officiating Fee: An officiating fee of Rs. 2,500/- per match (per team) is to be paid.",
+      "Ball Charges: Ball charges of Rs. 1,000/- per match are to be collected as per AIU norms.",
+      "Ball Type (Up to QF): SF Yarker 4-piece red color balls are to be used.",
+      "Ball Type (Semis & Final): SG 4-piece red color balls are to be used.",
+      "Collection: Balls must be collected from the organizers upon payment."
+    ]
   },
   {
-    id: "match",
-    icon: Trophy,
-    title: "6. Match Rules",
+    id: "documents",
+    icon: FileText,
+    title: "II. Rules & Regulations - Documentation Requirements",
     items: [
-      "Matches are conducted using matting wickets only.",
-      "The overs format is as follows:",
-      "Up to Quarter Finals: 20 overs",
-      "Quarter Finals: 30 overs",
-      "Semi-finals and Final: 50 overs",
-      "The number of overs may be reduced due to rain or other conditions at the discretion of the match officials.",
-    ],
+      "Eligibility Proforma: Five (5) copies of the Eligibility Proforma, duly signed by competent authorities, are to be submitted by Team Managers.",
+      "Player Documents: The following attested documents must be produced by players:",
+      "1. University Identity Card",
+      "2. +2/HSC/PUC Mark Statement",
+      "3. Diploma / Degree Provisional Certificate",
+      "4. Current Semester Mark Sheet",
+      "5. Aadhaar Card",
+      "6. Bonafide Certificate",
+      "7. DigiLocker ID"
+    ]
   },
   {
-    id: "protests",
-    icon: Hammer,
-    title: "7. Protests",
+    id: "conduct",
+    icon: Users,
+    title: "III. General Rules & Conduct",
     items: [
-      "Only technical protests are permitted.",
-      "Protests are required to be submitted within 30 minutes after the completion of the match.",
-      "A protest fee of ₹2,000 is required, which is refundable only if the protest is upheld.",
-    ],
-  },
-  {
-    id: "accommodation",
-    icon: Home,
-    title: "8. Accommodation & Conduct",
-    items: [
-      "Accommodation is provided only for the match period, from one day prior to the match until 24 hours after completion.",
-      "Any damage caused is recovered from the ₹5,000 caution deposit.",
-      "Teams are required to bring their own locks and keys.",
-      "Travel outside the venue is to be managed by the respective teams.",
-    ],
-  },
-  {
-    id: "organizer",
-    icon: MessageSquare,
-    title: "9. Organizer Authority",
-    items: [
-      "Fixtures may be altered, preponed, or postponed by the Organizing Secretary if required.",
-      "Decisions taken by the Organizing Committee are considered final in all matters.",
-    ],
-  },
+      "Punctuality: Teams failing to report on time will be scratched from the tournament by the officials.",
+      "Administrative Authority: The decisions of the Organizing Committee are considered final and binding in all matters.",
+      "Schedule Changes: The right to alter fixtures, prepone, postpone, or change the tournament schedule is reserved by the Organizing Secretary.",
+      "AIU Subscription: Proof of payment of the AIU Annual Subscription Fee and Registration Fee for 2025-26 must be produced at the time of registration. Teams failing to do so will not be permitted to participate.",
+      "Weather: Matches may be reduced or curtailed due to rain or unforeseen circumstances at the discretion of the Match Officials.",
+      "Disputes: The decisions of the Match Officials are to be considered final and binding.",
+      "Protests: Protests regarding technical grounds may be submitted within 30 minutes of match completion, accompanied by a Protest Fee of Rs. 2,000/- (refundable if upheld).",
+      "Jury: The decision of the Jury Committee is final in all matters.",
+      "Travel Responsibility: Any travel outside the venue for sightseeing is undertaken at the responsibility of the respective Universities."
+    ]
+  }
 ];
 
 const Rules = () => {

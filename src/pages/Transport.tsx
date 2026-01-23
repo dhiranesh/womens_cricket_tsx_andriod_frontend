@@ -25,11 +25,10 @@ const transportArrangements = [
 ];
 
 const instructions = [
-  "All participants are requested to follow the scheduled pick-up and drop timings as communicated in advance.",
-  "Passengers are advised to be present at the designated pick-up points on time to ensure smooth coordination.",
-  "Transportation arrangements are subject to availability and prior intimation.",
-  "Any changes in travel plans should be informed to the transportation coordinators well in advance.",
-  "Luggage handling is the responsibility of the individual participants."
+  "Arrival: Pick-up arrangements from Erode Railway Station or Tiruchengode Bus Stand can be made upon prior request from the morning of 26.01.2026.",
+  "Charges: A sum of Rs. 1,500/- will be collected for one-way transportation from the station/bus stand to the venue.",
+  "Schedule: The travel schedule is requested to be informed well in advance to the Transport In-charge.",
+  "Match Transport: Transportation from the accommodation venue to the match ground will be provided free of cost."
 ];
 
 const coordinators = [
@@ -84,12 +83,22 @@ const Transport = () => {
           </h2>
           <Card className="glass-card p-5">
             <ul className="space-y-3">
-              {instructions.map((instruction, index) => (
-                <li key={index} className="flex items-start gap-3 text-sm text-foreground/90">
-                  <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                  <span className="leading-relaxed">{instruction}</span>
-                </li>
-              ))}
+              {instructions.map((instruction, index) => {
+                const [label, content] = instruction.split(": ");
+                return (
+                  <li key={index} className="flex items-start gap-4 text-sm md:text-base text-foreground/90 bg-primary/5 p-4 rounded-xl border border-primary/10">
+                    <div className="mt-1.5 w-2 h-2 rounded-full bg-primary flex-shrink-0" />
+                    <div className="flex-1 space-y-1">
+                      <span className="block font-bold text-primary uppercase tracking-wide text-xs md:text-sm">
+                        {label}
+                      </span>
+                      <span className="block leading-relaxed text-muted-foreground">
+                        {content || label}
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </Card>
         </div>

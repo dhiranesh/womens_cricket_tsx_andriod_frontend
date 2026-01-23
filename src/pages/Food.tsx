@@ -82,11 +82,9 @@ const Food = () => {
                 <AlertCircle className="h-4 w-4" /> Important Information
               </h3>
               <ul className="text-sm text-foreground/80 space-y-2 list-disc pl-4">
-                <li>Meals must be pre-booked at least 6 hours in advance.</li>
-                <li>Food tokens are issued 6 hours prior to the scheduled time.</li>
-                <li>Canteen facilities are available at the venue.</li>
-                <li>Food charges per person are fixed.</li>
-                <li>Food charges are applied according to the listed cost.</li>
+                <li><strong>Provision:</strong> Boarding arrangements have been made on a payment basis.</li>
+                <li><strong>Tokens:</strong> Food tokens are to be obtained in advance at the venue.</li>
+                <li><strong>Rates:</strong> Charges are fixed at Rs. 85/- for Breakfast, Rs. 130/- for Lunch, and Rs. 85/- for Dinner.</li>
               </ul>
             </Card>
 

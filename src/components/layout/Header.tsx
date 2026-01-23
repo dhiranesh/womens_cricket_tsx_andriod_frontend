@@ -101,6 +101,8 @@ const Header = () => {
             <img src="/logos/gemini.png" alt="Gemini" className="h-10 w-auto object-contain" />
             <img src="/logos/banner.webp" alt="Banner" className="h-10 w-auto object-contain" />
           </div>
+          
+          <div className="h-8 w-px bg-border/40 hidden md:block" />
 
           <Link to="/notifications">
             <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10 relative">

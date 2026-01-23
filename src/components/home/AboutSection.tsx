@@ -28,7 +28,14 @@ export default function AboutSection() {
                             <div className="bg-emerald-50 p-2 rounded-full text-emerald-600"><MapPin className="h-5 w-5" /></div>
                             <div>
                                 <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Host</p>
-                                <p className="font-medium">KSRCT, Tiruchengode</p>
+                                <a 
+                                    href="https://maps.app.goo.gl/yLzZhXJ23XkQ2CA29" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="font-medium hover:text-emerald-600 hover:underline transition-colors"
+                                >
+                                    KSRCT, Tiruchengode
+                                </a>
                             </div>
                         </div>
                         <div className="flex items-center gap-3 bg-white p-3 rounded-lg shadow-sm border border-slate-100">

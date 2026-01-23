@@ -1,66 +1,46 @@
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Bell, Clock, ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
-import { useAnnouncements } from "@/hooks/useAnnouncements";
-import { formatDistanceToNow } from "date-fns";
-
-const typeStyles = {
-  important: "bg-red-100 text-red-700 border-red-200",
-  update: "bg-blue-100 text-blue-700 border-blue-200",
-  info: "bg-green-100 text-green-700 border-green-200",
-};
+import { Megaphone, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 const AnnouncementCard = () => {
-  const { announcements } = useAnnouncements();
+  const [isVisible, setIsVisible] = useState(true);
 
-  if (announcements.length === 0) return null;
-
-  // Show only top 3 recent
-  const recentAnnouncements = announcements.slice(0, 3);
+  if (!isVisible) return null;
 
   return (
-    <div className="px-6 pb-24">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold font-serif text-foreground">Latest Updates</h2>
-        <Link to="/notifications">
-          <div className="p-2 bg-primary/5 rounded-full">
-            <Bell className="h-5 w-5 text-primary" />
-          </div>
-        </Link>
-      </div>
-      <div className="space-y-4">
-        {recentAnnouncements.map((announcement, index) => (
-          <motion.div
-            key={announcement.id}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: index * 0.1 }}
-            viewport={{ once: true }}
-          >
-            <Card className="glass-card p-5 transition-all group border-border/60">
-              <div className="flex items-start justify-between mb-3">
-                <Badge variant="outline" className={`${typeStyles[announcement.type] || typeStyles.info} border shadow-none font-semibold px-2.5 py-0.5`}>
-                  {announcement.type.charAt(0).toUpperCase() + announcement.type.slice(1)}
-                </Badge>
-                <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground bg-muted py-1 px-2 rounded-md">
-                  <Clock className="h-3 w-3" />
-                  {formatDistanceToNow(new Date(announcement.timestamp), { addSuffix: true })}
-                </div>
-              </div>
-              <h3 className="font-bold text-foreground mb-2 group-hover:text-secondary transition-colors">{announcement.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{announcement.message}</p>
-
-              <div className="mt-4 flex justify-end">
-                <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-secondary group-hover:translate-x-1 transition-all" />
-              </div>
-            </Card>
-          </motion.div>
-        ))}
-      </div>
-    </div>
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -20 }}
+        className="container mx-auto px-4 mt-8 mb-4 relative z-20"
+      >
+        <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-l-blue-600 shadow-md">
+          <CardContent className="p-4 flex items-start gap-4">
+            <div className="bg-blue-100 p-2 rounded-full mt-1">
+              <Megaphone className="h-5 w-5 text-blue-600" />
+            </div>
+            <div className="flex-1">
+              <h3 className="font-semibold text-blue-900 text-lg">Welcome to KSRCT</h3>
+              <p className="text-blue-700 mt-1">
+                K.S. Rangasamy College of Technology welcomes all participants to the South Zone Women's Cricket Tournament 2026.
+              </p>
+            </div>
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="text-blue-500 hover:text-blue-700 -mt-1 -mr-2"
+              onClick={() => setIsVisible(false)}
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </AnimatePresence>
   );
 };
 
-import { Link } from "react-router-dom";
 export default AnnouncementCard;

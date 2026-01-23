@@ -1,12 +1,13 @@
 import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster as Sonner, toast } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
 import Index from "./pages/Index";
 import MatchDetails from "./pages/MatchDetails";
 import AnnaUniversity from "./pages/AnnaUniversity";
-import KSRCT from "./pages/KSRCT";
+import KsrctPage from "./pages/KsrctPage";
 import Schedule from "./pages/Schedule";
 import Venue from "./pages/Venue";
 import Teams from "./pages/Teams";
@@ -21,7 +22,7 @@ import Rules from "./pages/Rules";
 import Gallery from "./pages/Gallery";
 import Feedback from "./pages/Feedback";
 import Notifications from "./pages/Notifications";
-import About from "./pages/About";
+
 import Committee from "./pages/Committee";
 import More from "./pages/More";
 import NotFound from "./pages/NotFound";
@@ -39,8 +40,25 @@ import AdminFeedback from "@/pages/admin/ManageFeedback";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
+const App = () => {
+  useEffect(() => {
+    // Show WhatsApp notification after a short delay
+    const timer = setTimeout(() => {
+      toast("Stay Updated!", {
+        description: "Join our official WhatsApp group for live updates and announcements.",
+        action: {
+          label: "Join Now",
+          onClick: () => window.open("https://chat.whatsapp.com/your-group-invite-link", "_blank"),
+        },
+        duration: 10000, 
+      });
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <DataProvider>
         <Toaster />
@@ -62,11 +80,11 @@ const App = () => (
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/feedback" element={<Feedback />} />
             <Route path="/notifications" element={<Notifications />} />
-            <Route path="/about" element={<About />} />
+
             <Route path="/committee" element={<Committee />} />
             <Route path="/more" element={<More />} />
             <Route path="/anna-university" element={<AnnaUniversity />} />
-            <Route path="/ksrct" element={<KSRCT />} />
+            <Route path="/ksrct" element={<KsrctPage />} />
             <Route path="/match/:id" element={<MatchDetails />} />
 
             {/* Admin Routes */}
@@ -88,6 +106,7 @@ const App = () => (
       </DataProvider>
     </TooltipProvider>
   </QueryClientProvider>
-);
+  );
+};
 
 export default App;
