@@ -35,12 +35,24 @@ const SpiritSection = () => {
 
           <div className="space-y-4">
             <h3 className="text-xl font-semibold text-indigo-900">Tournament Highlights</h3>
-            <ul className="space-y-3">
+            <ul className="space-y-4">
               {[
-                { title: "Upholding Sportsmanship", text: "We solicit the esteemed cooperation of all teams to ensure every match is played in the true spirit of the game." },
-                { title: "Professional Standards", text: "Technical support provided by Tamil Nadu Cricket Association Officials guarantees professional standards throughout the event." },
-                { title: "Cultural Exploration", text: "Discover the region's rich history with suggested visits to landmarks like the ancient Ardhanareeswarar Temple and scenic Kodiveri Dam." },
-                { title: "Quality Infrastructure", text: "Experience premier gameplay on well-prepared matting wickets using high-quality 4-piece cricket balls (SF Yarker and SG)." }
+                { 
+                  title: "Upholding Sportsmanship", 
+                  text: "We solicit the esteemed cooperation of all teams to ensure every match is played in the true spirit of the game." 
+                },
+                { 
+                  title: "Professional Standards", 
+                  text: "Technical support provided by Tamil Nadu Cricket Association Officials guarantees professional standards throughout the event." 
+                },
+                { 
+                  title: "Cultural Exploration", 
+                  text: "Discover the region's rich history with suggested visits to landmarks like the ancient Ardhanareeswarar Temple and scenic Kodiveri Dam." 
+                },
+                { 
+                  title: "Quality Infrastructure", 
+                  text: "Experience premier gameplay on well-prepared matting wickets using high-quality 4-piece cricket balls (SF Yarker and SG)." 
+                }
               ].map((item, index) => (
                 <li key={index} className="flex items-start gap-3">
                   <div className="mt-1.5 h-2 w-2 rounded-full bg-orange-500 shrink-0" />
