@@ -44,16 +44,6 @@ const PageLoader = () => (
   </div>
 );
 
-const ScrollToTop = () => {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
-  return null;
-};
-
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -64,6 +54,16 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
 
 const App = () => {
   useEffect(() => {
