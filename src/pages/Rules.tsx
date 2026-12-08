@@ -14,7 +14,7 @@ const INITIAL_RULES = [
     icon: BookOpen,
     title: "I. General Instructions - Registration & Reporting",
     items: [
-      "Reporting: Participation in the Managers' Meeting is required on 16.12.2026 at 11:00 AM.",
+      "Reporting: Participation in the Managers' Meeting is required on 16.12.2026 (Wednesday) at 11:00 AM at Conference Hall - K.S. Rangasamy College of Technology, Tiruchengode.",
       "Inauguration: Presence is requested for the Inaugural Function on 16.12.2026 at 4:00 PM.",
       "University Flag: The University Flag is required to be brought by all participating universities for the Inaugural Function.",
       "Team Composition: Teams must be accompanied by a Manager and a Coach.",
@@ -27,7 +27,8 @@ const INITIAL_RULES = [
     title: "I. General Instructions - Accommodation & Logistics",
     items: [
       "Venue: Accommodation for men players and officials will be arranged in the respective hostels of K.S. Rangasamy College of Technology.",
-      "Bedding Charges: A fee of Rs. 200/- per person per day is to be collected for bedding charges.",
+      "Unfurnished Accommodation: Free of Cost.",
+      "Bedding Charges: With Pillow, Bed and Bedsheet Rs. 200/- per head per day (Optional).",
       "Caution Deposit: A Caution Deposit of Rs. 5,000/- is to be collected from the Team Manager at check-in, which will be refunded at check-out minus any deductions for damages.",
       "Payment Mode: Payments are to be made via UPI or Cash to the local organizers.",
       "Security: Locks and keys are required to be brought by the teams.",
@@ -63,8 +64,8 @@ const INITIAL_RULES = [
     items: [
       "Authority: The tournament is to be conducted strictly in accordance with the rules and regulations of the Association of Indian Universities (AIU), New Delhi.",
       "Uniforms: Proper uniforms as prescribed by AIU (neat white clothing and white shoes) must be worn.",
-      "Match Format (Up to QF): Matches are to be played as 20 Overs.",
-      "Match Format (QF): Matches are to be played as 30 Overs.",
+      "Match Format (Up to Pre Quarter Finals): Matches are to be played as 20 Overs a side.",
+      "Match Format (Quarter Finals onwards): Matches are to be played as 30 Overs.",
       "Match Format (Semi-Finals+): Matches are to be played as 50 Overs.",
       "Pitch: Matches are to be played on matting wickets only."
     ]
@@ -86,15 +87,17 @@ const INITIAL_RULES = [
     icon: FileText,
     title: "II. Rules & Regulations - Documentation Requirements",
     items: [
-      "Eligibility Proforma: Five (5) copies of the Eligibility Proforma, duly signed by competent authorities, are to be submitted by Team Managers.",
+      "Eligibility Proforma: Four (4) copies of the Eligibility Proforma (AIU Portal Generated Eligibility Proforma), duly signed by competent authorities, are to be submitted by Team Managers.",
       "Player Documents: The following attested documents must be produced by players:",
       "1. University Identity Card",
-      "2. +2/HSC/PUC Mark Statement",
-      "3. Diploma / Degree Provisional Certificate",
+      "2. +2 / HSC / PUC Mark Statement",
+      "3. Diploma / Degree Certificate (in case of PG students)",
       "4. Current Semester Mark Sheet",
       "5. Aadhaar Card",
       "6. Bonafide Certificate",
-      "7. DigiLocker ID"
+      "7. ABC - Digi Locker ID",
+      "8. NSRS ID",
+      "9. AIU Number ID"
     ]
   },
   {

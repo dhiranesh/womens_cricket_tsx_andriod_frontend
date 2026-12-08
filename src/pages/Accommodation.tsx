@@ -191,7 +191,8 @@ const Accommodation = () => {
             <div className="space-y-2">
               <h3 className="font-bold text-lg text-foreground">Accommodation Instructions</h3>
               <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/80 text-justify">
-                <li><strong>Bedding Charges:</strong> A fee of Rs. 200/- per person per day is to be collected.</li>
+                <li><strong>Unfurnished Accommodation:</strong> Free of Cost.</li>
+                <li><strong>Bedding Charges:</strong> With Pillow, Bed and Bedsheet Rs. 200/- per head per day (Optional).</li>
                 <li><strong>Caution Deposit:</strong> A refundable deposit of Rs. 5,000/- is to be collected from the Team Manager at check-in.</li>
                 <li><strong>Payment:</strong> Payments are to be made via UPI or Cash to the local organizers.</li>
                 <li><strong>Security:</strong> Locks and keys are required to be brought by the teams.</li>
@@ -240,7 +241,7 @@ const Accommodation = () => {
               <li>Visitor entry is permitted only with prior authorization.</li>
               <li>Fire safety and emergency procedures are to be followed as instructed.</li>
               <li>Accommodation is provided to teams one day prior to the commencement of their respective matches.</li>
-              <li>Teams are expected to vacate the accommodation within 24 hours after the completion of their competition.</li>
+              <li>Teams are expected to vacate the accommodation within 12 hours after the completion of their competition.</li>
               <li>Non-compliance may result in appropriate administrative action, if required.</li>
             </ul>
           </Card>

@@ -80,7 +80,7 @@ const TournamentQuickLinks = () => {
             <Button 
               size="lg" 
               className="bg-green-600 hover:bg-green-700 text-white shadow-lg hover:shadow-green-500/25 transition-all duration-300 min-w-[200px] gap-2 h-12 rounded-xl"
-              onClick={() => window.open("https://chat.whatsapp.com/IBRCFLZBvkX0dXyyahYZWG", "_blank", "noopener,noreferrer")}
+              onClick={() => window.open("https://chat.whatsapp.com/HEJ7diAJAc12i0IzdfeCm7?s=cl&p=a&iam=2", "_blank", "noopener,noreferrer")}
             >
               Join WhatsApp Group
               <ExternalLink className="w-4 h-4" />

@@ -53,7 +53,7 @@ const Committee = () => {
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium"
           >
             <Shield className="w-4 h-4" />
-            <span>South Zone 2027</span>
+            <span>South Zone 2026-27</span>
           </motion.div>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
@@ -107,9 +107,9 @@ const Committee = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <MemberCard 
-                    name="Dr. N. Senthil Kumar"
+                    name="Dr. N. Gobi"
                     role="Organizing Chairman"
-                    affiliation="Chairman, Anna University Sports Board"
+                    affiliation="Chairman, Anna University Sports Board, Anna University, Chennai - 600 025"
                     icon={Star}
                 />
                  <MemberCard 
@@ -141,20 +141,20 @@ const Committee = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
                  <MemberCard 
                     name="Thiru R. Srinivasan"
-                    role="Local Sports Co-ordinator"
+                    role="Local Organizing Chairman"
                     affiliation="Chairman, K.S.R Educational Institutions"
                     icon={Shield}
                 />
                  <MemberCard 
                     name="Mr. K.S. Sachin"
-                    role="Vice Chairman"
-                    affiliation="K.S.R Educational Institutions"
+                    role="Local Organizing Chairman"
+                    affiliation="Vice Chairman, K.S.R Educational Institutions"
                     icon={User}
                 />
                  <MemberCard 
                     name="Dr. R. Gopalakrishnan"
-                    role="Principal"
-                    affiliation="K.S. Rangasamy College of Technology"
+                    role="Local Sports Co-ordinator"
+                    affiliation="Principal, K.S. Rangasamy College of Technology"
                     icon={Award}
                 />
             </div>
@@ -170,15 +170,9 @@ const Committee = () => {
                  <div className="h-px flex-1 bg-border/60"></div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                 <MemberCard 
                     name="Dr. N. Latha"
-                    role="Member"
-                    affiliation="Deputy Chairman, AUSB"
-                    icon={User}
-                />
-                <MemberCard 
-                    name="Dr. C. Velayutham"
                     role="Member"
                     affiliation="Deputy Chairman, AUSB"
                     icon={User}

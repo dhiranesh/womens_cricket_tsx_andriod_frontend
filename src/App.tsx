@@ -73,7 +73,7 @@ const App = () => {
         description: "Join our official WhatsApp group for live updates and announcements.",
         action: {
           label: "Join Now",
-          onClick: () => window.open("https://chat.whatsapp.com/your-group-invite-link", "_blank", "noopener,noreferrer"),
+          onClick: () => window.open("https://chat.whatsapp.com/HEJ7diAJAc12i0IzdfeCm7?s=cl&p=a&iam=2", "_blank", "noopener,noreferrer"),
         },
         duration: 10000, 
       });
