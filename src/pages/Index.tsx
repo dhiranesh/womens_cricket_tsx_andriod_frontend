@@ -14,7 +14,7 @@ import HomeAuroraBackground from "@/components/home/HomeAuroraBackground";
 
 const Index = () => {
   return (
-    <AppLayout hideGlobalBackground>
+    <AppLayout hideGlobalBackground fullWidth>
       <HomeAuroraBackground />
       <div className="relative z-10">
         <HeroBanner />

@@ -29,7 +29,7 @@ const Teams = () => {
           />
         </div>
 
-        <div className="space-y-3">
+        <div className="flex flex-col gap-4">
           {filteredTeams.map((team) => (
             // TeamCard expects specific props. 
             // We need to verify TeamCard props. 
