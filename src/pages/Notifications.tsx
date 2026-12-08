@@ -8,10 +8,10 @@ const Notifications = () => {
     {
       id: 1,
       title: "Welcome to KSRCT",
-      message: "K.S. Rangasamy College of Technology welcomes all participants to the South Zone Women's Cricket Tournament 2026.",
+      message: "K.S. Rangasamy College of Technology welcomes all participants to the South Zone Women's Cricket Tournament 2027.",
       type: "info",
       time: "Just now",
-      date: "2026-01-23"
+      date: "2027-01-23"
     }
   ];
 
@@ -41,7 +41,7 @@ const Notifications = () => {
                   </div>
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{notification.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{notification.message}</p>
+                <p className="text-gray-600 leading-relaxed text-justify">{notification.message}</p>
               </CardContent>
             </Card>
           ))}

@@ -97,7 +97,7 @@ const Discover = () => {
                     <h1 className="text-2xl font-bold text-foreground">Discover</h1>
                 </div>
 
-                <p className="text-muted-foreground text-sm mb-4">
+                <p className="text-muted-foreground text-sm mb-4 text-justify">
                     The venue is located close to several prominent tourist attractions in and around Tiruchengode, Erode, Salem, and Namakkal districts, which participating teams may visit during leisure time, subject to match schedules.
                 </p>
 
@@ -141,7 +141,7 @@ const Discover = () => {
                                 </div>
 
                                 {/* Description */}
-                                <p className="text-muted-foreground leading-relaxed flex-1 mb-6 text-sm md:text-base">
+                                <p className="text-muted-foreground leading-relaxed flex-1 mb-6 text-sm md:text-base text-justify">
                                     {place.description}
                                 </p>
 
@@ -168,7 +168,7 @@ const Discover = () => {
 
                 {/* Info Note */}
                 <Card className="glass-card p-6 bg-blue-500/5 border-blue-500/20 mt-8">
-                    <p className="text-sm text-muted-foreground text-center">
+                    <p className="text-sm text-muted-foreground text-justify">
                         Teams are advised to plan visits without affecting match commitments, and any travel outside the venue shall be at the responsibility of the respective Universities.
                     </p>
                 </Card>

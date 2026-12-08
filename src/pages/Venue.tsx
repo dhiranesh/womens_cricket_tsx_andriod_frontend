@@ -184,7 +184,7 @@ const Venue = () => {
             <Info className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
             <div className="space-y-2">
               <h3 className="font-bold text-lg text-foreground">Venue Instructions</h3>
-              <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/80">
+              <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/80 text-justify">
                 <li>Matches are to be played on matting wickets only.</li>
                 <li>Teams are required to report to their respective sessions at least 45 minutes before the scheduled start time.</li>
                 <li>Transportation from the accommodation venue to the match ground will be provided free of cost.</li>

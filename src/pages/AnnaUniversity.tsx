@@ -81,10 +81,10 @@ const AnnaUniversity = () => {
                   <span className="w-1 h-8 bg-blue-600 rounded-full mr-3"></span>
                   About the University
                 </h2>
-                <p className="text-gray-600 leading-relaxed mb-6">
+                <p className="text-gray-600 leading-relaxed mb-6 text-justify">
                   Anna University was established on 4th September, 1978 as a unitary type of University. It offers higher education in Engineering, Technology, Architecture and Applied Sciences relevant to the current and projected needs of the society.
                 </p>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed text-justify">
                   The University has 13 Constituent Colleges, 3 Regional Campuses and 593 Affiliated Colleges (Government, Government Aided and Self-Financing Colleges).
                 </p>
               </motion.div>

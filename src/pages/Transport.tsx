@@ -25,7 +25,7 @@ const transportArrangements = [
 ];
 
 const instructions = [
-  "Arrival: Pick-up arrangements from Erode Railway Station or Tiruchengode Bus Stand can be made upon prior request from the morning of 26.01.2026.",
+  "Arrival: Pick-up arrangements from Erode Railway Station or Tiruchengode Bus Stand can be made upon prior request from the morning of 26.01.2027.",
   "Charges: A sum of Rs. 1,500/- will be collected for one-way transportation from the station/bus stand to the venue.",
   "Schedule: The travel schedule is requested to be informed well in advance to the Transport In-charge.",
   "Match Transport: Transportation from the accommodation venue to the match ground will be provided free of cost."
@@ -56,7 +56,7 @@ const Transport = () => {
                   </div>
                   <div className="flex-1">
                     <h3 className="font-bold text-foreground mb-1">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-3 text-justify">
                       {item.description}
                     </p>
                     {item.image && (
@@ -92,7 +92,7 @@ const Transport = () => {
                       <span className="block font-bold text-primary uppercase tracking-wide text-xs md:text-sm">
                         {label}
                       </span>
-                      <span className="block leading-relaxed text-muted-foreground">
+                      <span className="block leading-relaxed text-muted-foreground text-justify">
                         {content || label}
                       </span>
                     </div>

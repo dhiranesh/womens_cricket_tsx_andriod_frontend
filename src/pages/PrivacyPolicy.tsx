@@ -15,7 +15,7 @@ export default function PrivacyPolicy() {
                             <div className="space-y-6">
                                 <section>
                                     <h3 className="text-xl font-semibold text-foreground">1. Introduction</h3>
-                                    <p>
+                                    <p className="text-justify">
                                         Welcome to the South Zone Women’s Cricket Tournament App, managed by K.S. Rangasamy College of Technology (KSRCT).
                                         This privacy policy explains how we handle your data. We are committed to protecting your privacy and ensuring a safe user experience.
                                     </p>
@@ -23,11 +23,11 @@ export default function PrivacyPolicy() {
 
                                 <section>
                                     <h3 className="text-xl font-semibold text-foreground">2. Data Collection</h3>
-                                    <p>
+                                    <p className="text-justify">
                                         This app is designed to be privacy-first. We do not collect personal data such as names, emails, or phone numbers from general users.
                                         The app primarily functions as an information portal for the tournament.
                                     </p>
-                                    <ul className="list-disc pl-5 mt-2">
+                                    <ul className="list-disc pl-5 mt-2 text-justify">
                                         <li><strong>Device Permissions:</strong> We request minimal permissions necessary for the app's functionality (e.g., Internet access for updates).</li>
                                         <li><strong>Local Storage:</strong> Some preferences or cached data may be stored locally on your device to improve performance and offline access.</li>
                                     </ul>
@@ -35,7 +35,7 @@ export default function PrivacyPolicy() {
 
                                 <section>
                                     <h3 className="text-xl font-semibold text-foreground">3. User Roles & Access</h3>
-                                    <p>
+                                    <p className="text-justify">
                                         The app features specific roles for Players, Managers, and Officials. Any data related to these roles (such as team lists or schedules) is managed
                                         internally by the Organizing Committee and is not shared with third parties for commercial purposes.
                                     </p>
@@ -43,7 +43,7 @@ export default function PrivacyPolicy() {
 
                                 <section>
                                     <h3 className="text-xl font-semibold text-foreground">4. Photos & Media</h3>
-                                    <p>
+                                    <p className="text-justify">
                                         The app displays photos and videos from the tournament (Gallery). By participating in the tournament, teams and players acknowledge that
                                         official photographs taken during the event may be published in this app.
                                     </p>
@@ -51,21 +51,21 @@ export default function PrivacyPolicy() {
 
                                 <section>
                                     <h3 className="text-xl font-semibold text-foreground">5. Third-Party Services</h3>
-                                    <p>
+                                    <p className="text-justify">
                                         We may use third-party services like Google Maps for venue navigation. These services have their own privacy policies.
                                     </p>
                                 </section>
 
                                 <section>
                                     <h3 className="text-xl font-semibold text-foreground">6. Offline Access</h3>
-                                    <p>
+                                    <p className="text-justify">
                                         Key information such as Schedules and Rules are designed to be accessible offline once loaded, ensuring you have access even without an active internet connection.
                                     </p>
                                 </section>
 
                                 <section>
                                     <h3 className="text-xl font-semibold text-foreground">7. Contact Us</h3>
-                                    <p>
+                                    <p className="text-justify">
                                         If you have any questions about this policy or the app, please contact the Organizing Committee:
                                     </p>
                                     <p className="mt-2">
@@ -76,7 +76,7 @@ export default function PrivacyPolicy() {
                                 </section>
 
                                 <div className="pt-4 text-xs text-center border-t">
-                                    <p>Last Updated: January 2026</p>
+                                    <p>Last Updated: January 2027</p>
                                 </div>
                             </div>
                         </ScrollArea>

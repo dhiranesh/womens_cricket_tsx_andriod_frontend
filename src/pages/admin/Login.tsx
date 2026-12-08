@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Lock } from "lucide-react";
 import { toast } from "sonner";
+import AppLayout from "@/components/layout/AppLayout";
 
 export default function AdminLogin() {
     const [password, setPassword] = useState("");
@@ -23,8 +24,9 @@ export default function AdminLogin() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-            <Card className="w-full max-w-md shadow-lg">
+        <AppLayout>
+            <div className="min-h-[70vh] flex items-center justify-center px-4 py-8">
+                <Card className="w-full max-w-md shadow-lg">
                 <CardHeader className="text-center space-y-4">
                     <div className="mx-auto bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center">
                         <Lock className="h-8 w-8 text-primary" />
@@ -54,5 +56,6 @@ export default function AdminLogin() {
                 </CardContent>
             </Card>
         </div>
+        </AppLayout>
     );
 }

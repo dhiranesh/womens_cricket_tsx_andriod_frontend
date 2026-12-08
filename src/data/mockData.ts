@@ -57,7 +57,7 @@ export const MATCHES: Match[] = [
     {
         id: 'm1',
         matchNumber: 1,
-        date: '2026-01-22',
+        date: '2027-01-22',
         time: '09:00 AM',
         teamA: 't1',
         teamB: 't2',
@@ -67,7 +67,7 @@ export const MATCHES: Match[] = [
     {
         id: 'm2',
         matchNumber: 2,
-        date: '2026-01-22',
+        date: '2027-01-22',
         time: '01:30 PM',
         teamA: 't3',
         teamB: 't4',
@@ -77,7 +77,7 @@ export const MATCHES: Match[] = [
     {
         id: 'm3',
         matchNumber: 3,
-        date: '2026-01-23',
+        date: '2027-01-23',
         time: '09:00 AM',
         teamA: 't2',
         teamB: 't5',

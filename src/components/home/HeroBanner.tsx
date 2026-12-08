@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 
 const HeroBanner = () => {
   return (
-    <div className="relative h-[65vh] min-h-[500px] w-full overflow-hidden">
+    <div className="relative min-h-[max(65vh,500px)] w-full flex flex-col overflow-hidden">
       {/* Background Image with Parallax-like scale effect on load */}
       <motion.div
         initial={{ scale: 1.1 }}
@@ -25,7 +25,7 @@ const HeroBanner = () => {
       </motion.div>
 
       {/* Content */}
-      <div className="absolute inset-0 flex flex-col justify-end p-6 pb-12 max-w-7xl mx-auto w-full">
+      <div className="relative z-10 flex-1 flex flex-col justify-end px-4 pt-10 pb-12 max-w-7xl mx-auto w-full">
         <motion.div
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -54,13 +54,13 @@ const HeroBanner = () => {
 
           {/* Subtitle */}
           <p className="text-sm sm:text-base md:text-2xl text-white/80 font-light tracking-wide max-w-2xl">
-            Inter-University Tournament 2026
+            Inter-University Tournament 2027
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4 pt-2 md:pt-4">
             <div className="flex items-center gap-3 text-white/95 bg-blue-900/40 backdrop-blur-md px-4 py-2 md:px-5 md:py-2.5 rounded-xl md:rounded-2xl border border-blue-500/30 hover:bg-blue-900/60 transition-colors shadow-lg shadow-black/10 w-fit">
               <CalendarDays className="w-4 h-4 md:w-5 md:h-5 text-yellow-400" />
-              <span className="text-xs md:text-base font-medium tracking-wide">Jan 26 - Feb 02, 2026</span>
+              <span className="text-xs md:text-base font-medium tracking-wide">Jan 26 - Feb 02, 2027</span>
             </div>
             <a 
               href="https://maps.app.goo.gl/yLzZhXJ23XkQ2CA29" 

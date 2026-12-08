@@ -75,7 +75,7 @@ const More = () => {
               South Zone Women's Cricket Tournament
             </p>
             <p className="text-xs text-muted-foreground">
-              © 2026 K.S. Rangasamy College of Technology
+              © 2027 K.S. Rangasamy College of Technology
             </p>
             <div className="inline-block px-3 py-1 rounded-full bg-background/50 border border-border/50 text-[10px] text-muted-foreground mt-2">
               Version 1.0.0

@@ -64,7 +64,7 @@ const MatchScheduleTable = () => {
                         </TableHeader>
                         <TableBody>
                             <TableRow>
-                                <TableCell className="font-bold bg-muted/20">27.01.2026</TableCell>
+                                <TableCell className="font-bold bg-muted/20">27.01.2027</TableCell>
                                 <TableCell>Morning</TableCell>
                                 <MatchCell venueId={1}>1</MatchCell>
                                 <MatchCell venueId={2}>2</MatchCell>
@@ -76,7 +76,7 @@ const MatchScheduleTable = () => {
                                 <MatchCell venueId={8}>8</MatchCell>
                             </TableRow>
                             <TableRow>
-                                <TableCell className="font-bold bg-muted/20">27.01.2026</TableCell>
+                                <TableCell className="font-bold bg-muted/20">27.01.2027</TableCell>
                                 <TableCell>Afternoon</TableCell>
                                 <MatchCell venueId={1}>19</MatchCell>
                                 <MatchCell venueId={2}>9</MatchCell>
@@ -88,7 +88,7 @@ const MatchScheduleTable = () => {
                                 <MatchCell venueId={8}>16</MatchCell>
                             </TableRow>
                             <TableRow>
-                                <TableCell className="font-bold bg-muted/20">28.01.2026</TableCell>
+                                <TableCell className="font-bold bg-muted/20">28.01.2027</TableCell>
                                 <TableCell>Morning</TableCell>
                                 <MatchCell venueId={1}>24</MatchCell>
                                 <MatchCell venueId={2}>13</MatchCell>
@@ -100,7 +100,7 @@ const MatchScheduleTable = () => {
                                 <MatchCell venueId={8}>21</MatchCell>
                             </TableRow>
                             <TableRow>
-                                <TableCell className="font-bold bg-muted/20">28.01.2026</TableCell>
+                                <TableCell className="font-bold bg-muted/20">28.01.2027</TableCell>
                                 <TableCell>Afternoon</TableCell>
                                 <MatchCell venueId={1}>31</MatchCell>
                                 <MatchCell venueId={2}>28</MatchCell>
@@ -112,7 +112,7 @@ const MatchScheduleTable = () => {
                                 <MatchCell venueId={8}>32</MatchCell>
                             </TableRow>
                             <TableRow>
-                                <TableCell className="font-bold bg-muted/20">29.01.2026</TableCell>
+                                <TableCell className="font-bold bg-muted/20">29.01.2027</TableCell>
                                 <TableCell>Morning</TableCell>
                                 <MatchCell venueId={1}>36</MatchCell>
                                 <MatchCell venueId={2}>33</MatchCell>
@@ -124,7 +124,7 @@ const MatchScheduleTable = () => {
                                 <MatchCell venueId={8}>35</MatchCell>
                             </TableRow>
                             <TableRow>
-                                <TableCell className="font-bold bg-muted/20">29.01.2026</TableCell>
+                                <TableCell className="font-bold bg-muted/20">29.01.2027</TableCell>
                                 <TableCell>Afternoon</TableCell>
                                 <MatchCell venueId={1}>37</MatchCell>
                                 <MatchCell venueId={2}>38</MatchCell>
@@ -136,7 +136,7 @@ const MatchScheduleTable = () => {
                                 <MatchCell venueId={8}>—</MatchCell>
                             </TableRow>
                             <TableRow>
-                                <TableCell className="font-bold bg-muted/20">30.01.2026</TableCell>
+                                <TableCell className="font-bold bg-muted/20">30.01.2027</TableCell>
                                 <TableCell>Morning</TableCell>
                                 <MatchCell venueId={1}>41</MatchCell>
                                 <MatchCell venueId={2}>40</MatchCell>
@@ -148,7 +148,7 @@ const MatchScheduleTable = () => {
                                 <MatchCell venueId={8}>—</MatchCell>
                             </TableRow>
                             <TableRow>
-                                <TableCell className="font-bold bg-muted/20">31.01.2026</TableCell>
+                                <TableCell className="font-bold bg-muted/20">31.01.2027</TableCell>
                                 <TableCell>Morning</TableCell>
                                 <MatchCell venueId={1}>44</MatchCell>
                                 <MatchCell venueId={2}>45</MatchCell>
@@ -160,7 +160,7 @@ const MatchScheduleTable = () => {
                                 <MatchCell venueId={8}>—</MatchCell>
                             </TableRow>
                             <TableRow>
-                                <TableCell className="font-bold bg-muted/20">01.02.2026</TableCell>
+                                <TableCell className="font-bold bg-muted/20">01.02.2027</TableCell>
                                 <TableCell>Morning</TableCell>
                                 <MatchCell venueId={1}>46</MatchCell>
                                 <MatchCell venueId={2}>47</MatchCell>

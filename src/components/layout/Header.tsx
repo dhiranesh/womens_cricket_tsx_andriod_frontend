@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
 const menuItems = [
+  { label: "Home", path: "/" },
   { label: "Tourist Attractions", path: "/discover" },
   { label: "Organizing Committee", path: "/committee" },
   { label: "Match Schedule", path: "/schedule" },
@@ -46,9 +47,9 @@ const Header = () => {
                   <Menu className="w-32 h-32 text-white" />
                 </div>
                 <h2 className="text-xl font-bold text-white font-serif relative z-10 uppercase leading-snug">
-                  South Zone <br /> 2026
+                  South Zone <br /> 2027
                 </h2>
-                <p className="text-sm text-white/80 mt-1 relative z-10">2026</p>
+                <p className="text-sm text-white/80 mt-1 relative z-10">2027</p>
               </div>
               <nav className="p-4 overflow-y-auto max-h-[calc(100vh-140px)]">
                 {menuItems.map((item, index) => (
@@ -86,7 +87,7 @@ const Header = () => {
               <h1 className="text-xs md:text-lg font-bold font-serif text-primary tracking-tight leading-tight md:leading-normal uppercase">
                 South Zone Inter-University
                 <span className="block text-[10px] md:text-xs font-sans font-normal text-muted-foreground tracking-wider group-hover:text-accent transition-colors">
-                  Cricket Women Tournament - 2026
+                  Cricket Women Tournament - 2027
                 </span>
               </h1>
             </Link>

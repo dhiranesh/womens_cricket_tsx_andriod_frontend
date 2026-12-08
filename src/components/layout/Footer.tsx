@@ -13,7 +13,7 @@ const Footer = () => {
         />
       </div>
 
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           {/* Logo & Description */}
           <div>
@@ -21,8 +21,8 @@ const Footer = () => {
               <img src="/logos/anna.png" alt="Anna University" className="h-12 w-auto bg-white rounded-full p-1" />
               <img src="/logos/ksrct_logo.png" alt="KSRCT" className="h-12 w-auto bg-white rounded-full p-1" />
             </div>
-            <h3 className="text-xl font-bold mb-4">South Zone Inter-University Women's Cricket Tournament 2026</h3>
-            <p className="text-blue-200 text-sm leading-relaxed">
+            <h3 className="text-xl font-bold mb-4">South Zone Inter-University Women's Cricket Tournament 2027</h3>
+            <p className="text-blue-200 text-sm leading-relaxed text-justify">
               Organized by Anna University, Chennai and hosted by K.S. Rangasamy College of Technology, Tiruchengode.
             </p>
           </div>
@@ -83,7 +83,7 @@ const Footer = () => {
 
         <div className="border-t border-blue-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-blue-300 text-sm text-center md:text-left">
-            © 2026 South Zone Cricket Tournament. All rights reserved.
+            © 2027 South Zone Cricket Tournament. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-blue-300">
             <Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link>

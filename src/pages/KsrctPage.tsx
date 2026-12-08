@@ -83,10 +83,10 @@ const KsrctPage = () => {
                   <span className="w-1 h-8 bg-blue-600 rounded-full mr-3"></span>
                   About the Institution
                 </h2>
-                <p className="text-gray-600 leading-relaxed mb-6">
+                <p className="text-gray-600 leading-relaxed mb-6 text-justify">
                   K.S. Rangasamy College of Technology (KSRCT) was established in 1994, with the aim of providing quality education in Engineering and Technology. The college is an autonomous institution, affiliated to Anna University, Chennai, and approved by AICTE, New Delhi.
                 </p>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed text-justify">
                   The college offers various Undergraduate, Postgraduate, and Doctoral programs. It is known for its excellent infrastructure, state-of-the-art laboratories, and a committed faculty team.
                 </p>
               </motion.div>

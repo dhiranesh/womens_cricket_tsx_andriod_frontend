@@ -15,6 +15,7 @@ const accommodations = [
     facilities: ["Wi-Fi", "Attached Bathroom", "Hot Water", "Common Room"],
     contact: "Reception: +91 98765 43214",
     image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800",
+    mapQuery: "K.S. Rangasamy College of Technology, Tiruchengode",
   },
   {
     id: "1",
@@ -66,11 +67,21 @@ const accommodations = [
     facilities: ["Wi-Fi", "Attached Bathroom", "Hot Water", "Common Room"],
     contact: "In-charge: +91 98765 43213",
     image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=800",
+    mapQuery: "K.S. Rangasamy College of Technology, Tiruchengode",
   },
 ];
 
+const getDirectionsUrl = (acc: typeof accommodations[0]) => {
+  const destination = acc.coordinates
+    ? `${acc.coordinates.lat},${acc.coordinates.lng}`
+    : encodeURIComponent(acc.mapQuery || `${acc.name}, ${acc.address}`);
+  return `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+};
+
 const AccommodationCard = ({ acc }: { acc: typeof accommodations[0] }) => {
   const isManager = acc.type.includes("Managers");
+  const phoneNumber = acc.contact.replace(/[^+\d]/g, "");
+  const directionsUrl = getDirectionsUrl(acc);
 
   return (
     <Card
@@ -133,7 +144,7 @@ const AccommodationCard = ({ acc }: { acc: typeof accommodations[0] }) => {
           ? "hover:bg-amber-500/10 hover:text-amber-700 hover:border-amber-500/30"
           : "hover:bg-primary/5 hover:text-primary hover:border-primary/30"
           }`} asChild>
-          <a href={`tel:${acc.contact}`}>
+          <a href={`tel:${phoneNumber}`}>
             <Phone className="h-4 w-4 mr-2" />
             Call
           </a>
@@ -143,23 +154,16 @@ const AccommodationCard = ({ acc }: { acc: typeof accommodations[0] }) => {
             ? "bg-amber-600 hover:bg-amber-700 shadow-amber-600/20"
             : "bg-secondary hover:bg-secondary/90 shadow-secondary/20"
             }`}
-          asChild={!!acc.coordinates}
+          asChild
         >
-          {acc.coordinates ? (
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${acc.coordinates.lat},${acc.coordinates.lng}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Navigation className="h-4 w-4 mr-2" />
-              Directions
-            </a>
-          ) : (
-            <>
-              <Navigation className="h-4 w-4 mr-2" />
-              Directions
-            </>
-          )}
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Navigation className="h-4 w-4 mr-2" />
+            Directions
+          </a>
         </Button>
       </div>
     </Card>
@@ -175,8 +179,8 @@ const Accommodation = () => {
           Accommodation
         </h1>
 
-        <div className="text-center p-6 mb-6 rounded-2xl bg-secondary/5 border border-secondary/10">
-          <p className="text-sm text-muted-foreground italic font-medium leading-relaxed">
+        <div className="p-6 mb-6 rounded-2xl bg-secondary/5 border border-secondary/10">
+          <p className="text-sm text-muted-foreground italic font-medium leading-relaxed text-justify">
             "All accommodation arrangements are systematically organized within the KSRCT campus, ensuring a safe, disciplined, and comfortable stay for all residents."
           </p>
         </div>
@@ -186,7 +190,7 @@ const Accommodation = () => {
             <Info className="h-5 w-5 text-amber-600 mt-1 flex-shrink-0" />
             <div className="space-y-2">
               <h3 className="font-bold text-lg text-foreground">Accommodation Instructions</h3>
-              <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/80">
+              <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/80 text-justify">
                 <li><strong>Bedding Charges:</strong> A fee of Rs. 200/- per person per day is to be collected.</li>
                 <li><strong>Caution Deposit:</strong> A refundable deposit of Rs. 5,000/- is to be collected from the Team Manager at check-in.</li>
                 <li><strong>Payment:</strong> Payments are to be made via UPI or Cash to the local organizers.</li>
@@ -231,7 +235,7 @@ const Accommodation = () => {
               <Building className="h-5 w-5" />
               Accommodation Safety Instructions
             </h2>
-            <ul className="space-y-3 text-sm text-foreground/80 list-disc pl-5">
+            <ul className="space-y-3 text-sm text-foreground/80 list-disc pl-5 text-justify">
               <li>A peaceful and clean environment is to be maintained, especially during rest hours.</li>
               <li>Visitor entry is permitted only with prior authorization.</li>
               <li>Fire safety and emergency procedures are to be followed as instructed.</li>

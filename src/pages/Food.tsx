@@ -81,7 +81,7 @@ const Food = () => {
               <h3 className="font-bold text-orange-700 mb-2 flex items-center gap-2">
                 <AlertCircle className="h-4 w-4" /> Important Information
               </h3>
-              <ul className="text-sm text-foreground/80 space-y-2 list-disc pl-4">
+              <ul className="text-sm text-foreground/80 space-y-2 list-disc pl-4 text-justify">
                 <li><strong>Provision:</strong> Boarding arrangements have been made on a payment basis.</li>
                 <li><strong>Tokens:</strong> Food tokens are to be obtained in advance at the venue.</li>
                 <li><strong>Rates:</strong> Charges are fixed at Rs. 85/- for Breakfast, Rs. 130/- for Lunch, and Rs. 85/- for Dinner.</li>

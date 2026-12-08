@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import Header from "@/components/layout/Header";
+import AppLayout from "@/components/layout/AppLayout";
 import { User, Award, Shield, BookOpen, Star, Crown } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -42,9 +42,8 @@ const MemberCard = ({ name, role, affiliation, icon: Icon, highlight }: MemberPr
 
 const Committee = () => {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      <div className="pt-24 pb-20 px-4 md:px-8 max-w-7xl mx-auto space-y-16">
+    <AppLayout>
+      <div className="py-12 px-4 max-w-7xl mx-auto space-y-16">
         
         {/* Header */}
         <div className="text-center space-y-4">
@@ -54,7 +53,7 @@ const Committee = () => {
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium"
           >
             <Shield className="w-4 h-4" />
-            <span>South Zone 2026</span>
+            <span>South Zone 2027</span>
           </motion.div>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
@@ -64,7 +63,7 @@ const Committee = () => {
             Organizing Committee
           </motion.h1>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            The distinguished leaders and committee members ensuring the success of the South Zone Inter-University Women's Cricket Tournament 2026.
+            The distinguished leaders and committee members ensuring the success of the South Zone Inter-University Women's Cricket Tournament 2027.
           </p>
         </div>
 
@@ -206,7 +205,7 @@ const Committee = () => {
         </section>
 
       </div>
-    </div>
+    </AppLayout>
   );
 };
 

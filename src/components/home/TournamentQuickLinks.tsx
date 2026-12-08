@@ -50,7 +50,7 @@ const TournamentQuickLinks = () => {
   ];
 
   return (
-    <section className="py-12 px-4 relative overflow-hidden">
+    <section className="py-8 px-4 relative overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl pointer-events-none">
         <div className="absolute top-20 left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
@@ -64,15 +64,15 @@ const TournamentQuickLinks = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-2xl overflow-hidden p-[1px] bg-gradient-to-br from-green-400/30 via-white/10 to-transparent shadow-xl backdrop-blur-md"
+          className="rounded-2xl overflow-hidden shadow-sm"
         >
-          <div className="bg-white/40 dark:bg-black/40 backdrop-blur-xl p-6 md:p-8 rounded-2xl flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+          <div className="bg-white/40 dark:bg-black/20 backdrop-blur-md border border-white/20 dark:border-white/10 p-6 md:p-8 rounded-2xl flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
             <div className="bg-green-500/10 p-4 rounded-full">
               <MessageCircle className="w-8 h-8 md:w-10 md:h-10 text-green-600" />
             </div>
             <div className="flex-1 space-y-2">
               <h3 className="text-xl md:text-2xl font-bold text-foreground">Tournament Updates</h3>
-              <p className="text-muted-foreground text-sm md:text-base max-w-2xl leading-relaxed">
+              <p className="text-muted-foreground text-sm md:text-base max-w-2xl leading-relaxed text-justify">
                 A dedicated WhatsApp group has been created for the tournament to provide further details and updates. 
                 All participants and officials are encouraged to join for real-time information.
               </p>
@@ -100,7 +100,7 @@ const TournamentQuickLinks = () => {
                 className="h-full"
               >
                 <Link to={link.path} className="block h-full group">
-                  <div className={`h-full bg-white/50 dark:bg-black/30 hover:bg-white/70 dark:hover:bg-black/40 backdrop-blur-md border border-white/30 dark:border-white/20 ${link.border} p-6 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl flex flex-row items-center justify-center gap-4 text-left`}>
+                  <div className={`h-full bg-white/40 dark:bg-black/20 hover:bg-white/60 dark:hover:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10 ${link.border} p-6 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-md flex flex-row items-center justify-center gap-4 text-left`}>
                     <div className={`p-4 rounded-full group-hover:scale-110 transition-all duration-300 ${link.bg}`}>
                       <link.icon className={`w-8 h-8 ${link.color}`} />
                     </div>
@@ -118,7 +118,7 @@ const TournamentQuickLinks = () => {
 
         {/* Quick Links Grid */}
         <div className="space-y-6">
-          <h3 className="text-2xl font-bold font-serif px-2">Quick Access</h3>
+          <h3 className="text-2xl font-bold font-serif">Quick Access</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {quickLinks.map((link, index) => (
               <motion.div

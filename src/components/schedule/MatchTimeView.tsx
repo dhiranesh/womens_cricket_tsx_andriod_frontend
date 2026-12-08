@@ -37,7 +37,7 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
     const dates = Array.from(new Set(allMatches.map(m => m.date)));
 
     // State
-    const [selectedDate, setSelectedDate] = useState(dates[0] || "27 Jan 2026");
+    const [selectedDate, setSelectedDate] = useState(dates[0] || "27 Jan 2027");
     const [selectedSession, setSelectedSession] = useState("Morning");
 
     // Filter matches

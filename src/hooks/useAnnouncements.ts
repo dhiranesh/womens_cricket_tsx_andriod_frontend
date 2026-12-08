@@ -21,7 +21,7 @@ export const useAnnouncements = () => {
                 {
                     id: "1",
                     title: "Welcome to the Tournament",
-                    message: "The South Zone Women's Cricket Tournament 2026 is officially open!",
+                    message: "The South Zone Women's Cricket Tournament 2027 is officially open!",
                     type: "info",
                     timestamp: new Date().toISOString()
                 }

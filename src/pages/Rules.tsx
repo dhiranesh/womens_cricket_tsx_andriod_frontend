@@ -12,8 +12,8 @@ const INITIAL_RULES = [
     icon: BookOpen,
     title: "I. General Instructions - Registration & Reporting",
     items: [
-      "Reporting: Participation in the Managers' Meeting is required on 26.01.2026.",
-      "Inauguration: Presence is requested for the Inaugural Function on 27.01.2026 at 7:00 AM.",
+      "Reporting: Participation in the Managers' Meeting is required on 26.01.2027.",
+      "Inauguration: Presence is requested for the Inaugural Function on 27.01.2027 at 7:00 AM.",
       "University Flag: The University Flag is required to be brought by all participating universities for the Inaugural Function.",
       "Team Composition: Teams must be accompanied by a Manager and a Coach.",
       "Time Management: Teams are required to report to their respective sessions at least 45 minutes before the scheduled start time."
@@ -38,7 +38,7 @@ const INITIAL_RULES = [
     icon: Bus,
     title: "I. General Instructions - Transportation",
     items: [
-      "Arrival: Pick-up arrangements from Erode Railway Station or Tiruchengode Bus Stand can be made upon prior request from the morning of 26.01.2026.",
+      "Arrival: Pick-up arrangements from Erode Railway Station or Tiruchengode Bus Stand can be made upon prior request from the morning of 26.01.2027.",
       "Charges: A sum of Rs. 1,500/- will be collected for one-way transportation from the station/bus stand to the venue.",
       "Schedule: The travel schedule is requested to be informed well in advance to the Transport In-charge.",
       "Match Transport: Transportation from the accommodation venue to the match ground will be provided free of cost."
@@ -103,7 +103,7 @@ const INITIAL_RULES = [
       "Punctuality: Teams failing to report on time will be scratched from the tournament by the officials.",
       "Administrative Authority: The decisions of the Organizing Committee are considered final and binding in all matters.",
       "Schedule Changes: The right to alter fixtures, prepone, postpone, or change the tournament schedule is reserved by the Organizing Secretary.",
-      "AIU Subscription: Proof of payment of the AIU Annual Subscription Fee and Registration Fee for 2025-26 must be produced at the time of registration. Teams failing to do so will not be permitted to participate.",
+      "AIU Subscription: Proof of payment of the AIU Annual Subscription Fee and Registration Fee for 2026-27 must be produced at the time of registration. Teams failing to do so will not be permitted to participate.",
       "Weather: Matches may be reduced or curtailed due to rain or unforeseen circumstances at the discretion of the Match Officials.",
       "Disputes: The decisions of the Match Officials are to be considered final and binding.",
       "Protests: Protests regarding technical grounds may be submitted within 30 minutes of match completion, accompanied by a Protest Fee of Rs. 2,000/- (refundable if upheld).",
@@ -168,7 +168,7 @@ const Rules = () => {
         </h1>
 
         <Card className="p-5 bg-primary/10 border-primary/20 backdrop-blur-sm border-l-4 border-l-primary shadow-sm">
-          <p className="text-sm text-foreground font-medium leading-relaxed">
+          <p className="text-sm text-foreground font-medium leading-relaxed text-justify">
             All participants are expected to read and follow these guidelines.
             Violation of rules may result in penalties or disqualification.
           </p>
@@ -218,7 +218,7 @@ const Rules = () => {
                         <span className="h-5 w-5 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">
                           {index + 1}
                         </span>
-                        <span className="text-muted-foreground leading-relaxed">{item}</span>
+                        <span className="text-muted-foreground leading-relaxed text-justify">{item}</span>
                       </li>
                     ))}
                   </ul>
