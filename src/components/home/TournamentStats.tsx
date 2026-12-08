@@ -12,7 +12,7 @@ export default function TournamentStats() {
                 <Users className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-2xl font-bold text-blue-900">50+</p>
+                <p className="text-2xl font-bold text-blue-900">142</p>
                 <p className="text-sm text-slate-600 font-medium">Teams Participating</p>
               </div>
            </div>
@@ -32,7 +32,7 @@ export default function TournamentStats() {
            <div className="hidden md:block w-px h-12 bg-slate-300/60 dark:bg-white/15"></div>
            
            <div className="text-slate-600 italic">
-              "Expected to be a landmark event in women's cricket"
+              "Expected to be a landmark event in men's cricket"
            </div>
         </CardContent>
       </Card>

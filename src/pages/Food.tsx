@@ -5,9 +5,9 @@ import { Utensils, Clock, MapPin, Phone, Leaf, AlertCircle, Navigation } from "l
 
 const mealTimings = [
   { meal: "Refreshment", venue: "Ground", cost: "Free" },
-  { meal: "Breakfast", time: "7:00 AM - 9:00 AM", venue: "Hostel Dining Hall", cost: "₹85" },
-  { meal: "Lunch", time: "12:30 PM - 2:00 PM", venue: "Ground Canteen", cost: "₹130" },
-  { meal: "Dinner", time: "7:00 PM - 9:00 PM", venue: "Hostel Dining Hall", cost: "₹85" },
+  { meal: "Breakfast", time: "7:00 AM - 9:00 AM", venue: "Hostel Dining Hall", cost: "₹100" },
+  { meal: "Lunch", time: "12:30 PM - 2:00 PM", venue: "Ground Canteen", cost: "₹150" },
+  { meal: "Dinner", time: "7:00 PM - 9:00 PM", venue: "Hostel Dining Hall", cost: "₹100" },
 ];
 
 const nearbyRestaurants = [
@@ -84,7 +84,7 @@ const Food = () => {
               <ul className="text-sm text-foreground/80 space-y-2 list-disc pl-4 text-justify">
                 <li><strong>Provision:</strong> Boarding arrangements have been made on a payment basis.</li>
                 <li><strong>Tokens:</strong> Food tokens are to be obtained in advance at the venue.</li>
-                <li><strong>Rates:</strong> Charges are fixed at Rs. 85/- for Breakfast, Rs. 130/- for Lunch, and Rs. 85/- for Dinner.</li>
+                <li><strong>Rates:</strong> Charges are fixed at Rs. 100/- for Breakfast, Rs. 150/- for Lunch, and Rs. 100/- for Dinner (Cash only).</li>
               </ul>
             </Card>
 

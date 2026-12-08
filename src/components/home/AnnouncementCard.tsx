@@ -24,8 +24,8 @@ const AnnouncementCard = () => {
             </div>
             <div className="flex-1">
               <h3 className="font-semibold text-blue-900 text-lg">Welcome to KSRCT</h3>
-              <p className="text-blue-700 mt-1 text-justify">
-                K.S. Rangasamy College of Technology welcomes all participants to the South Zone Women's Cricket Tournament 2027.
+              <p className="text-blue-700 mt-1">
+                K.S. Rangasamy College of Technology welcomes all participants to the South Zone Men's Cricket Tournament 2026-27.
               </p>
             </div>
             <Button 

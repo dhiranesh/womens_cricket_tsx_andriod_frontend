@@ -63,7 +63,7 @@ const Committee = () => {
             Organizing Committee
           </motion.h1>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            The distinguished leaders and committee members ensuring the success of the South Zone Inter-University Women's Cricket Tournament 2027.
+            The distinguished leaders and committee members ensuring the success of the South Zone Inter-University Men's Cricket Tournament 2026-27.
           </p>
         </div>
 

@@ -87,7 +87,7 @@ const Header = () => {
               <h1 className="text-xs md:text-lg font-bold font-serif text-primary tracking-tight leading-tight md:leading-normal uppercase">
                 South Zone Inter-University
                 <span className="block text-[10px] md:text-xs font-sans font-normal text-muted-foreground tracking-wider group-hover:text-accent transition-colors">
-                  Cricket Women Tournament - 2027
+                  Cricket Men Tournament - 2026-27
                 </span>
               </h1>
             </Link>

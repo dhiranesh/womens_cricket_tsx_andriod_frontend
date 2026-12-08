@@ -25,7 +25,7 @@ import { TEAM_POOLS } from "@/data/teamsData";
 const Schedule = () => {
   // Data State
   const [scheduleMatches, setScheduleMatches] = useState<any[]>(() => {
-    const saved = localStorage.getItem('schedule_matches_v2');
+    const saved = localStorage.getItem('schedule_matches_v4');
     return saved ? JSON.parse(saved) : upcomingMatches;
   });
 
@@ -38,7 +38,7 @@ const Schedule = () => {
 
   // Persistence
   useEffect(() => {
-    localStorage.setItem('schedule_matches_v2', JSON.stringify(scheduleMatches));
+    localStorage.setItem('schedule_matches_v4', JSON.stringify(scheduleMatches));
   }, [scheduleMatches]);
 
   // CRUD Actions
@@ -167,7 +167,7 @@ const Schedule = () => {
                   ) : (
                     <>
                       <div className="flex justify-between items-center text-xs text-muted-foreground pr-16">
-                        <span className="font-bold text-primary">MATCH {match.id}</span>
+                        <span className="font-bold text-primary">MATCH {match.id}{match.stage ? ` (${match.stage})` : ""}</span>
                         <div className="flex items-center gap-2">
                           <span>{match.date}</span>
                           <span>•</span>

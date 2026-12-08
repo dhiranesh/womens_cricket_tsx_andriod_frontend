@@ -72,7 +72,7 @@ const More = () => {
         <Card className="glass-card p-6 bg-secondary/5 mt-8 border-none">
           <div className="text-center space-y-2">
             <p className="text-sm font-semibold text-secondary">
-              South Zone Women's Cricket Tournament
+              South Zone Men's Cricket Tournament
             </p>
             <p className="text-xs text-muted-foreground">
               © 2027 K.S. Rangasamy College of Technology

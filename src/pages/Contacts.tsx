@@ -15,24 +15,24 @@ const organizingCommittee = [
     phone: "97891 11450",
   },
   {
-    name: "Mr. K. Yuvaraj",
+    name: "Mr. P.R. Abhinav",
     role: "Accommodation Committee (Hostel Stay & Bedding)",
-    phone: "63697 16179",
+    phone: "95979 57721",
   },
   {
-    name: "Dr. S. Poornima",
+    name: "Mr. K. Saravanan",
     role: "Accommodation Committee (Hostel Stay & Bedding)",
-    phone: "99946 25815",
+    phone: "98948 87631",
   },
   {
     name: "Mr. M.R. Sibi",
     role: "Transport Committee (Pick-up from Railway Station/Bus Stand)",
     phone: "99949 20190",
   },
-    {
-    name: "Mr. K. Mohan",
+  {
+    name: "Mr. D. Dhanasekaran",
     role: "Transport Committee (Pick-up from Railway Station/Bus Stand)",
-    phone: "63830 54401",
+    phone: "96986 91234",
   },
 ];
 

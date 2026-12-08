@@ -17,7 +17,7 @@ const HeroBanner = () => {
       >
         <img
           src={heroBanner}
-          alt="South Zone Women's Cricket Tournament"
+          alt="South Zone Men's Cricket Tournament"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-black/30" />
@@ -48,19 +48,19 @@ const HeroBanner = () => {
           <h1 className="text-3xl sm:text-4xl md:text-7xl font-bold text-white font-serif leading-tight md:leading-[0.9] drop-shadow-2xl py-2 md:py-4">
             South Zone <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/50">
-              Women's Cricket
+              Men's Cricket
             </span>
           </h1>
 
           {/* Subtitle */}
           <p className="text-sm sm:text-base md:text-2xl text-white/80 font-light tracking-wide max-w-2xl">
-            Inter-University Tournament 2027
+            Inter-University Tournament 2026-27
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4 pt-2 md:pt-4">
             <div className="flex items-center gap-3 text-white/95 bg-blue-900/40 backdrop-blur-md px-4 py-2 md:px-5 md:py-2.5 rounded-xl md:rounded-2xl border border-blue-500/30 hover:bg-blue-900/60 transition-colors shadow-lg shadow-black/10 w-fit">
               <CalendarDays className="w-4 h-4 md:w-5 md:h-5 text-yellow-400" />
-              <span className="text-xs md:text-base font-medium tracking-wide">Jan 26 - Feb 02, 2027</span>
+              <span className="text-xs md:text-base font-medium tracking-wide">Dec 17 - Dec 27, 2026</span>
             </div>
             <a 
               href="https://maps.app.goo.gl/yLzZhXJ23XkQ2CA29" 
@@ -82,7 +82,7 @@ const HeroBanner = () => {
           >
             <span className="bg-white/10 px-2 py-1 md:px-3 rounded-md border border-white/10">6 States</span>
             <span className="w-1 md:w-1.5 h-1 md:h-1.5 rounded-full bg-yellow-400" />
-            <span className="bg-white/10 px-2 py-1 md:px-3 rounded-md border border-white/10">51 Teams</span>
+            <span className="bg-white/10 px-2 py-1 md:px-3 rounded-md border border-white/10">142 Teams</span>
           </motion.div>
 
           <div className="pt-2 flex flex-col gap-3 md:gap-4 w-full md:w-auto">

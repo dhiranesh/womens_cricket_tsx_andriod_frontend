@@ -112,7 +112,7 @@ const SpiritSection = () => {
             
             <div className="absolute bottom-4 left-4 right-4 z-20">
                <div className="bg-white/90 backdrop-blur text-xs font-medium text-indigo-900 px-3 py-1.5 rounded-full inline-block shadow-lg">
-                 South Zone Inter-University Women's Cricket Tournament
+                 South Zone Inter-University Men's Cricket Tournament
                </div>
             </div>
           </div>

@@ -15,8 +15,8 @@ export default function PrivacyPolicy() {
                             <div className="space-y-6">
                                 <section>
                                     <h3 className="text-xl font-semibold text-foreground">1. Introduction</h3>
-                                    <p className="text-justify">
-                                        Welcome to the South Zone Women’s Cricket Tournament App, managed by K.S. Rangasamy College of Technology (KSRCT).
+                                    <p>
+                                        Welcome to the South Zone Men’s Cricket Tournament App, managed by K.S. Rangasamy College of Technology (KSRCT).
                                         This privacy policy explains how we handle your data. We are committed to protecting your privacy and ensuring a safe user experience.
                                     </p>
                                 </section>

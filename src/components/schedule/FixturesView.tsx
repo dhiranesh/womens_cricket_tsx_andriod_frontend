@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText } from "lucide-react";
+import { TEAM_POOLS } from "@/data/teamsData";
 
 import {
     Accordion,
@@ -40,38 +41,21 @@ const PoolTeamList = ({ poolName, teams, startIndex }: { poolName: string, teams
 };
 
 const FixturesView = () => {
-    // POOL A
-    const poolATeams = [
-        "Bangalore City University", "JNTU Kakinada", "Dr. Ambedkar Srikakulam",
-        "TNPESU Chennai", "Hindustan University", "Manipal University", "KL Deemed Guntur",
-        "Kuvempu University", "Acharya Nagarjuna Guntur", "Sri Venkateshwara Tirupathi",
-        "Rajiv Gandhi Bangalore", "SRM IST Kattankulathur"
-    ];
+    const poolATeams = Object.entries(TEAM_POOLS)
+        .filter(([, pool]) => pool === "Pool A")
+        .map(([name]) => name);
 
-    // POOL B
-    const poolBTeams = [
-        "MGR University Chennai", "KLE Tech Hubbali", "Rajiv Gandhi Nuzvid", "SDM Dharwad",
-        "Mother Therasa University", "Thiruvallur University", "Tamilnadu Ambedkar Law",
-        "Saveetha University", "Avinashilingam University", "IIPE Vizagapattinam",
-        "Anna University", "University of Mysore"
-    ];
+    const poolBTeams = Object.entries(TEAM_POOLS)
+        .filter(([, pool]) => pool === "Pool B")
+        .map(([name]) => name);
 
-    // POOL C
-    const poolCTeams = [
-        "University of Calicut", "Kakatiya Warangal", "Annamalai University",
-        "Madurai Kamaraj", "Karnataka State Akkamahadevi Women",
-        "Kannur University", "Jeppiar University", "Mangalore University",
-        "Pondicherry University", "Osmania University",
-        "Krishnadevaraya University Ananthapur", "Bharathithasan University"
-    ];
+    const poolCTeams = Object.entries(TEAM_POOLS)
+        .filter(([, pool]) => pool === "Pool C")
+        .map(([name]) => name);
 
-    // POOL D
-    const poolDTeams = [
-        "Palamuru University", "MG University Kottayam", "PES University",
-        "University of Kerala", "VTU Belagavi", "Bharathiar University",
-        "Krishna University", "Alagappa University", "Adikavi Nannaya University",
-        "Andhra University", "University of Madras"
-    ];
+    const poolDTeams = Object.entries(TEAM_POOLS)
+        .filter(([, pool]) => pool === "Pool D")
+        .map(([name]) => name);
 
     return (
         <div className="space-y-6 animate-in fade-in duration-500 pb-20">
@@ -109,7 +93,7 @@ const FixturesView = () => {
                                     </div>
                                     <div className="bg-secondary/10 p-2 rounded">
                                         <span className="text-xs font-semibold text-muted-foreground uppercase">Balls</span>
-                                        <p>SF Yarker (Pre-QF) / SG (Semis & Final)</p>
+                                        <p>SF Yorker (Pre-QF) / SG (Semis & Final)</p>
                                     </div>
                                 </div>
                             </div>
@@ -146,9 +130,9 @@ const FixturesView = () => {
                 </AccordionItem>
             </Accordion>
             <PoolTeamList poolName="A" teams={poolATeams} startIndex={1} />
-            <PoolTeamList poolName="B" teams={poolBTeams} startIndex={13} />
-            <PoolTeamList poolName="C" teams={poolCTeams} startIndex={25} />
-            <PoolTeamList poolName="D" teams={poolDTeams} startIndex={37} />
+            <PoolTeamList poolName="B" teams={poolBTeams} startIndex={37} />
+            <PoolTeamList poolName="C" teams={poolCTeams} startIndex={72} />
+            <PoolTeamList poolName="D" teams={poolDTeams} startIndex={108} />
         </div>
     );
 };

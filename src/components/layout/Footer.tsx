@@ -21,8 +21,8 @@ const Footer = () => {
               <img src="/logos/anna.png" alt="Anna University" className="h-12 w-auto bg-white rounded-full p-1" />
               <img src="/logos/ksrct_logo.png" alt="KSRCT" className="h-12 w-auto bg-white rounded-full p-1" />
             </div>
-            <h3 className="text-xl font-bold mb-4">South Zone Inter-University Women's Cricket Tournament 2027</h3>
-            <p className="text-blue-200 text-sm leading-relaxed text-justify">
+            <h3 className="text-xl font-bold mb-4">South Zone Inter-University Men's Cricket Tournament 2026-27</h3>
+            <p className="text-blue-200 text-sm leading-relaxed">
               Organized by Anna University, Chennai and hosted by K.S. Rangasamy College of Technology, Tiruchengode.
             </p>
           </div>

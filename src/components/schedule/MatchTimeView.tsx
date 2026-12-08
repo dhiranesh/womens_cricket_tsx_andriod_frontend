@@ -11,7 +11,7 @@ import { TEAM_POOLS } from "@/data/teamsData";
 const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
     // Load matches from localStorage or fallback if prop is not provided
     const [localMatches, setLocalMatches] = useState<any[]>(() => {
-        const saved = localStorage.getItem('schedule_matches_v2');
+        const saved = localStorage.getItem('schedule_matches_v4');
         return saved ? JSON.parse(saved) : FALLBACK_MATCHES;
     });
 
@@ -37,7 +37,7 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
     const dates = Array.from(new Set(allMatches.map(m => m.date)));
 
     // State
-    const [selectedDate, setSelectedDate] = useState(dates[0] || "27 Jan 2027");
+    const [selectedDate, setSelectedDate] = useState(dates[0] || "17 Dec 2026");
     const [selectedSession, setSelectedSession] = useState("Morning");
 
     // Filter matches
@@ -139,7 +139,7 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
                             <div className="flex flex-col gap-2 w-full">
                                 <div className="flex justify-between items-start">
                                     <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                                        Match #{match.id}
+                                        Match #{match.id}{match.stage ? ` (${match.stage})` : ""}
                                     </span>
                                     <div className="flex flex-col items-end gap-1">
                                         <span className="text-primary font-bold text-base text-right leading-none">

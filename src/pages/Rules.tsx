@@ -12,8 +12,8 @@ const INITIAL_RULES = [
     icon: BookOpen,
     title: "I. General Instructions - Registration & Reporting",
     items: [
-      "Reporting: Participation in the Managers' Meeting is required on 26.01.2027.",
-      "Inauguration: Presence is requested for the Inaugural Function on 27.01.2027 at 7:00 AM.",
+      "Reporting: Participation in the Managers' Meeting is required on 16.12.2026 at 11:00 AM.",
+      "Inauguration: Presence is requested for the Inaugural Function on 16.12.2026 at 4:00 PM.",
       "University Flag: The University Flag is required to be brought by all participating universities for the Inaugural Function.",
       "Team Composition: Teams must be accompanied by a Manager and a Coach.",
       "Time Management: Teams are required to report to their respective sessions at least 45 minutes before the scheduled start time."
@@ -24,12 +24,12 @@ const INITIAL_RULES = [
     icon: Home,
     title: "I. General Instructions - Accommodation & Logistics",
     items: [
-      "Venue: Accommodation for women players and officials will be arranged in the respective hostels of K.S. Rangasamy College of Technology.",
+      "Venue: Accommodation for men players and officials will be arranged in the respective hostels of K.S. Rangasamy College of Technology.",
       "Bedding Charges: A fee of Rs. 200/- per person per day is to be collected for bedding charges.",
       "Caution Deposit: A Caution Deposit of Rs. 5,000/- is to be collected from the Team Manager at check-in, which will be refunded at check-out minus any deductions for damages.",
       "Payment Mode: Payments are to be made via UPI or Cash to the local organizers.",
       "Security: Locks and keys are required to be brought by the teams.",
-      "Check-in/Check-out: Accommodation will be provided one day prior to the match and must be vacated within 24 hours after the completion of the competition.",
+      "Check-in/Check-out: Accommodation will be provided one day prior to the match and must be vacated within 12 hours after the completion of the competition.",
       "Receipts: Duly signed receipts are to be issued for accommodation charges and caution deposits."
     ]
   },
@@ -38,8 +38,8 @@ const INITIAL_RULES = [
     icon: Bus,
     title: "I. General Instructions - Transportation",
     items: [
-      "Arrival: Pick-up arrangements from Erode Railway Station or Tiruchengode Bus Stand can be made upon prior request from the morning of 26.01.2027.",
-      "Charges: A sum of Rs. 1,500/- will be collected for one-way transportation from the station/bus stand to the venue.",
+      "Arrival: Pick-up arrangements from Erode Railway Station or Tiruchengode Bus Stand can be made upon prior request from the evening of 15.12.2026 onwards.",
+      "Charges: A sum of Rs. 2,000/- will be collected for one-way transportation from the station/bus stand to the venue.",
       "Schedule: The travel schedule is requested to be informed well in advance to the Transport In-charge.",
       "Match Transport: Transportation from the accommodation venue to the match ground will be provided free of cost."
     ]
@@ -51,7 +51,7 @@ const INITIAL_RULES = [
     items: [
       "Provision: Boarding arrangements have been made on a payment basis.",
       "Tokens: Food tokens are to be obtained in advance at the venue.",
-      "Rates: Charges are fixed at Rs. 85/- for Breakfast, Rs. 130/- for Lunch, and Rs. 85/- for Dinner."
+      "Rates: Charges are fixed at Rs. 100/- for Breakfast, Rs. 150/- for Lunch, and Rs. 100/- for Dinner (Cash only)."
     ]
   },
   {
@@ -74,7 +74,7 @@ const INITIAL_RULES = [
     items: [
       "Officiating Fee: An officiating fee of Rs. 2,500/- per match (per team) is to be paid.",
       "Ball Charges: Ball charges of Rs. 1,000/- per match are to be collected as per AIU norms.",
-      "Ball Type (Up to QF): SF Yarker 4-piece red color balls are to be used.",
+      "Ball Type (Up to QF): SF Yorker 4-piece red color balls are to be used.",
       "Ball Type (Semis & Final): SG 4-piece red color balls are to be used.",
       "Collection: Balls must be collected from the organizers upon payment."
     ]
@@ -115,7 +115,7 @@ const INITIAL_RULES = [
 
 const Rules = () => {
   const [rules, setRules] = useState<any[]>(() => {
-    const saved = localStorage.getItem('rules_data');
+    const saved = localStorage.getItem('rules_data_v2');
     return saved ? JSON.parse(saved) : INITIAL_RULES;
   });
 
@@ -125,7 +125,7 @@ const Rules = () => {
   const isAdmin = localStorage.getItem("isAdmin") === "true";
 
   useEffect(() => {
-    localStorage.setItem('rules_data', JSON.stringify(rules));
+    localStorage.setItem('rules_data_v2', JSON.stringify(rules));
   }, [rules]);
 
   // Map icon names back to components for persistence (simplified for now, just strictly using INITIAL icons)

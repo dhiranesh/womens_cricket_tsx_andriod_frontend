@@ -10,7 +10,7 @@ interface TimeLeft {
 }
 
 const CountdownTimer = () => {
-  const targetDate = new Date("2027-02-15T09:00:00");
+  const targetDate = new Date("2026-12-17T07:30:00");
   
   const calculateTimeLeft = (): TimeLeft => {
     const difference = targetDate.getTime() - new Date().getTime();

@@ -8,7 +8,7 @@ const Notifications = () => {
     {
       id: 1,
       title: "Welcome to KSRCT",
-      message: "K.S. Rangasamy College of Technology welcomes all participants to the South Zone Women's Cricket Tournament 2027.",
+      message: "K.S. Rangasamy College of Technology welcomes all participants to the South Zone Men's Cricket Tournament 2026-27.",
       type: "info",
       time: "Just now",
       date: "2027-01-23"

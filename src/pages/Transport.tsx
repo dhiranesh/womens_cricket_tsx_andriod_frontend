@@ -25,15 +25,15 @@ const transportArrangements = [
 ];
 
 const instructions = [
-  "Arrival: Pick-up arrangements from Erode Railway Station or Tiruchengode Bus Stand can be made upon prior request from the morning of 26.01.2027.",
-  "Charges: A sum of Rs. 1,500/- will be collected for one-way transportation from the station/bus stand to the venue.",
+  "Arrival: Pick-up arrangements from Erode Railway Station or Tiruchengode Bus Stand can be made upon prior request from the evening of 15.12.2026 onwards.",
+  "Charges: A sum of Rs. 2,000/- will be collected for one-way transportation from the station/bus stand to the venue.",
   "Schedule: The travel schedule is requested to be informed well in advance to the Transport In-charge.",
   "Match Transport: Transportation from the accommodation venue to the match ground will be provided free of cost."
 ];
 
 const coordinators = [
   { name: "Mr. M.R. Sibi", phone: "9994920190" },
-  { name: "Mr. K. Mohan", phone: "6383054401" }
+  { name: "Mr. D. Dhanasekaran", phone: "9698691234" }
 ];
 
 const Transport = () => {

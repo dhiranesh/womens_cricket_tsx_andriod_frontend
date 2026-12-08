@@ -262,11 +262,20 @@ const Accommodation = () => {
               </div>
               <div className="flex items-center gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
                 <div className="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
-                  <span className="font-bold">SP</span>
+                  <span className="font-bold">PA</span>
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground">Dr. S. Poornima</p>
-                  <a href="tel:9994625815" className="text-sm text-muted-foreground hover:text-purple-600">9994625815</a>
+                  <p className="font-semibold text-foreground">Mr. P.R. Abhinav</p>
+                  <a href="tel:9597957721" className="text-sm text-muted-foreground hover:text-purple-600">9597957721</a>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
+                <div className="h-10 w-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+                  <span className="font-bold">KS</span>
+                </div>
+                <div>
+                  <p className="font-semibold text-foreground">Mr. K. Saravanan</p>
+                  <a href="tel:9894887631" className="text-sm text-muted-foreground hover:text-emerald-600">9894887631</a>
                 </div>
               </div>
             </div>
