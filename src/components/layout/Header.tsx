@@ -96,10 +96,10 @@ const Header = () => {
         {/* Right Side: Logos (Desktop Only) & Bell */}
         <div className="flex items-center gap-1 md:gap-3 z-50">
           <div className="hidden md:flex items-center gap-3 mr-2">
-            <img src="/logos/ksrct_logo.png" alt="KSRCT" className="h-10 w-auto object-contain" />
+            <img src="/logos/ksrct_logo.webp" alt="KSRCT" className="h-10 w-auto object-contain" />
             <img src="/logos/anna.png" alt="Anna Univ" className="h-10 w-auto object-contain" />
             <img src="/logos/ausb.png" alt="AUSB" className="h-10 w-auto object-contain" />
-            <img src="/logos/gemini.png" alt="Gemini" className="h-10 w-auto object-contain" />
+            <img src="/logos/gemini.webp" alt="Gemini" className="h-10 w-auto object-contain" />
             <img src="/logos/banner.webp" alt="Banner" className="h-10 w-auto object-contain" />
           </div>
           
@@ -116,10 +116,10 @@ const Header = () => {
       
       {/* Mobile-Only Bottom Row for Logos */}
       <div className="md:hidden flex items-center justify-center gap-3 py-1.5 border-t border-border/40 bg-background/20 backdrop-blur-sm">
-         <img src="/logos/ksrct_logo.png" alt="KSRCT" className="h-6 w-auto object-contain" />
+         <img src="/logos/ksrct_logo.webp" alt="KSRCT" className="h-6 w-auto object-contain" />
          <img src="/logos/anna.png" alt="Anna Univ" className="h-6 w-auto object-contain" />
          <img src="/logos/ausb.png" alt="AUSB" className="h-6 w-auto object-contain" />
-         <img src="/logos/gemini.png" alt="Gemini" className="h-6 w-auto object-contain" />
+         <img src="/logos/gemini.webp" alt="Gemini" className="h-6 w-auto object-contain" />
          <img src="/logos/banner.webp" alt="Banner" className="h-6 w-auto object-contain" />
       </div>
     </motion.header>

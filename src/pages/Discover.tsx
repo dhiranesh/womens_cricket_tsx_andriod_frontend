@@ -9,7 +9,7 @@ const places = [
         id: 1,
         name: "Arulmigu Thiru Ardhanareeswarar Temple",
         location: "9VFX+36 Tiruchengode, Tamil Nadu",
-        image: "/ardhanareeswarar_temple.png",
+        image: "/ardhanareeswarar_temple.webp",
         timings: "Morning: 6:00 AM – 2:00 PM\nEvening: 3:00 PM – 7:00 PM",
         description: "Famous hilltop temple dedicated to Lord Shiva in his Ardhanareeswarar form. Known for unique architecture and spiritual significance.",
         mapLink: "https://www.google.com/maps/search/?api=1&query=9VFX%2B36+Tiruchengode%2C+Tamil+Nadu"
@@ -18,7 +18,7 @@ const places = [
         id: 2,
         name: "Kodiveri Dam & Waterfalls",
         location: "F7FW+6HC Oddarpalayam, Tamil Nadu",
-        image: "/kodiveri_dam.png",
+        image: "/kodiveri_dam.webp",
         timings: "Daily: 8:00 AM – 6:00 PM",
         description: "Beautiful dam and waterfalls surrounded by lush greenery. A popular picnic spot with scenic views and flowing water.",
         mapLink: "https://www.google.com/maps/search/?api=1&query=F7FW%2B6HC+Oddarpalayam%2C+Tamil+Nadu"
@@ -27,7 +27,7 @@ const places = [
         id: 3,
         name: "Yercaud",
         location: "Salem District, Tamil Nadu",
-        image: "/yercaud.jpg",
+        image: "/yercaud.webp",
         timings: "Always Open",
         description: "A popular hill station known for its pleasant climate and natural beauty, featuring attractions like Yercaud Lake, Lady's Seat, and botanical gardens.",
         mapLink: "https://www.google.com/maps/search/?api=1&query=Yercaud+Tamil+Nadu"
@@ -36,7 +36,7 @@ const places = [
         id: 4,
         name: "Bhavani Kooduthurai",
         location: "Bhavani, Erode, Tamil Nadu",
-        image: "/bhavani_kooduthurai.jpg",
+        image: "/bhavani_kooduthurai.webp",
         timings: "Morning: 6:00 AM – 1:00 PM\nEvening: 4:00 PM – 8:00 PM",
         description: "The sacred confluence of Rivers Bhavani, Cauvery, and Amudha. A spiritually significant spot often called the Triveni Sangam of the South.",
         mapLink: "https://www.google.com/maps/search/?api=1&query=Bhavani+Kooduthurai"
@@ -63,7 +63,7 @@ const places = [
         id: 7,
         name: "Vellode Bird Sanctuary",
         location: "Vadamugam Vellode, Tamil Nadu 638112",
-        image: "/vellode_bird.jpg",
+        image: "/vellode_bird.webp",
         timings: "Daily: 9:00 AM – 5:00 PM",
         description: "A serene bird sanctuary spread over 77 acres, home to diverse avian species. An ideal spot for bird watching and nature photography.",
         mapLink: "https://www.google.com/maps/search/?api=1&query=Vellode+Bird+Sanctuary+Vadamugam+Tamil+Nadu"
@@ -81,7 +81,7 @@ const places = [
         id: 9,
         name: "Bhavanisagar Dam",
         location: "Bhavanisagar, Erode, Tamil Nadu, India",
-        image: "/bhavanisagar_dam.jpg",
+        image: "/bhavanisagar_dam.webp",
         timings: "Daily: 8:30 AM – 5:30 PM",
         description: "One of the world's largest earthen dams constructed across the Bhavani River. The adjacent park and garden offer a scenic environment for visitors.",
         mapLink: "https://www.google.com/maps/search/?api=1&query=Bhavanisagar+Dam+Erode+Tamil+Nadu"

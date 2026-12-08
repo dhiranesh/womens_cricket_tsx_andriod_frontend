@@ -1,4 +1,4 @@
-import heroBanner from "@/assets/try-2.png";
+import heroBanner from "@/assets/try-2.webp";
 import { Button } from "@/components/ui/button";
 import { CalendarDays, Users } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";

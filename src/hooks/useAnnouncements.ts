@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { safeGetJSON, safeSetJSON } from "@/lib/storage";
 
 export interface Announcement {
     id: string;
@@ -12,26 +13,21 @@ export const useAnnouncements = () => {
     const [announcements, setAnnouncements] = useState<Announcement[]>([]);
 
     useEffect(() => {
-        const saved = localStorage.getItem("announcements");
-        if (saved) {
-            setAnnouncements(JSON.parse(saved));
-        } else {
-            // Default seed
-            setAnnouncements([
-                {
-                    id: "1",
-                    title: "Welcome to the Tournament",
-                    message: "The South Zone Men's Cricket Tournament 2026-27 is officially open!",
-                    type: "info",
-                    timestamp: new Date().toISOString()
-                }
-            ]);
-        }
+        const defaultAnnouncements: Announcement[] = [
+            {
+                id: "1",
+                title: "Welcome to the Tournament",
+                message: "The South Zone Men's Cricket Tournament 2026-27 is officially open!",
+                type: "info",
+                timestamp: new Date().toISOString()
+            }
+        ];
+        setAnnouncements(safeGetJSON<Announcement[]>("announcements", defaultAnnouncements));
     }, []);
 
     const save = (newAnnouncements: Announcement[]) => {
         setAnnouncements(newAnnouncements);
-        localStorage.setItem("announcements", JSON.stringify(newAnnouncements));
+        safeSetJSON("announcements", newAnnouncements);
     };
 
     const addAnnouncement = (ann: Omit<Announcement, "id" | "timestamp">) => {

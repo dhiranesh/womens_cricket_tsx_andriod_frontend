@@ -7,19 +7,29 @@ import { Label } from "@/components/ui/label";
 import { Lock } from "lucide-react";
 import { toast } from "sonner";
 import AppLayout from "@/components/layout/AppLayout";
+import { verifyAdminPassword, isAdminAuthConfigured } from "@/lib/adminAuth";
 
 export default function AdminLogin() {
     const [password, setPassword] = useState("");
+    const [submitting, setSubmitting] = useState(false);
     const navigate = useNavigate();
+    const configured = isAdminAuthConfigured();
 
-    const handleLogin = (e: React.FormEvent) => {
+    const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (password === "admin123") {
-            localStorage.setItem("isAdmin", "true");
-            toast.success("Welcome back, Admin!");
-            navigate("/admin/dashboard");
-        } else {
-            toast.error("Invalid password");
+        if (!password.trim() || submitting) return;
+        setSubmitting(true);
+        try {
+            const result = await verifyAdminPassword(password);
+            if (result.ok) {
+                setPassword("");
+                toast.success("Welcome back, Admin!");
+                navigate("/admin/dashboard");
+            } else {
+                toast.error(result.error ?? "Invalid password");
+            }
+        } finally {
+            setSubmitting(false);
         }
     };
 
@@ -49,9 +59,14 @@ export default function AdminLogin() {
                                 className="text-lg"
                             />
                         </div>
-                        <Button type="submit" className="w-full h-12 text-lg">
-                            Login
+                        <Button type="submit" className="w-full h-12 text-lg" disabled={!configured || submitting}>
+                            {submitting ? "Verifying..." : "Login"}
                         </Button>
+                        {!configured && (
+                            <p className="text-xs text-destructive text-center">
+                                Admin login disabled: set VITE_ADMIN_PASSWORD_HASH in your environment.
+                            </p>
+                        )}
                     </form>
                 </CardContent>
             </Card>

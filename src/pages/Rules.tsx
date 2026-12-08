@@ -5,6 +5,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { BookOpen, Trophy, Users, FileText, Shirt, BadgeIndianRupee, Gavel, Hammer, Home, MessageSquare, Edit2, Save, X, Bus, Coffee } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { safeGetJSON, safeSetJSON } from "@/lib/storage";
+import { isAdminAuthenticated } from "@/lib/adminAuth";
 
 const INITIAL_RULES = [
   {
@@ -114,18 +116,15 @@ const INITIAL_RULES = [
 ];
 
 const Rules = () => {
-  const [rules, setRules] = useState<any[]>(() => {
-    const saved = localStorage.getItem('rules_data_v2');
-    return saved ? JSON.parse(saved) : INITIAL_RULES;
-  });
+  const [rules, setRules] = useState<any[]>(() => safeGetJSON('rules_data_v2', INITIAL_RULES));
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editContent, setEditContent] = useState<string>("");
 
-  const isAdmin = localStorage.getItem("isAdmin") === "true";
+  const isAdmin = isAdminAuthenticated();
 
   useEffect(() => {
-    localStorage.setItem('rules_data_v2', JSON.stringify(rules));
+    safeSetJSON('rules_data_v2', rules);
   }, [rules]);
 
   // Map icon names back to components for persistence (simplified for now, just strictly using INITIAL icons)

@@ -8,6 +8,8 @@ import FixturesView from "@/components/schedule/FixturesView";
 import MatchTimeView from "@/components/schedule/MatchTimeView";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { safeGetJSON, safeSetJSON } from "@/lib/storage";
+import { isAdminAuthenticated } from "@/lib/adminAuth";
 import { Plus, Edit2, Trash2, Save, X, FileText } from "lucide-react";
 import {
   Dialog,
@@ -24,21 +26,20 @@ import { TEAM_POOLS } from "@/data/teamsData";
 
 const Schedule = () => {
   // Data State
-  const [scheduleMatches, setScheduleMatches] = useState<any[]>(() => {
-    const saved = localStorage.getItem('schedule_matches_v4');
-    return saved ? JSON.parse(saved) : upcomingMatches;
-  });
+  const [scheduleMatches, setScheduleMatches] = useState<any[]>(() =>
+    safeGetJSON('schedule_matches_v4', upcomingMatches)
+  );
 
   // Edit State
   const [editingId, setEditingId] = useState<number | string | null>(null);
   const [editForm, setEditForm] = useState<any>({});
 
   // Check admin status
-  const isAdmin = localStorage.getItem("isAdmin") === "true";
+  const isAdmin = isAdminAuthenticated();
 
   // Persistence
   useEffect(() => {
-    localStorage.setItem('schedule_matches_v4', JSON.stringify(scheduleMatches));
+    safeSetJSON('schedule_matches_v4', scheduleMatches);
   }, [scheduleMatches]);
 
   // CRUD Actions

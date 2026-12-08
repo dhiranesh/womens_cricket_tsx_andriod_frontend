@@ -7,8 +7,10 @@ const Footer = () => {
       {/* Background Image Overlay */}
       <div className="absolute inset-0 opacity-10">
         <img 
-          src="/images/footer_bg.png" 
+          src="/images/footer_bg.webp" 
           alt="Background" 
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover"
         />
       </div>
@@ -19,7 +21,7 @@ const Footer = () => {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <img src="/logos/anna.png" alt="Anna University" className="h-12 w-auto bg-white rounded-full p-1" />
-              <img src="/logos/ksrct_logo.png" alt="KSRCT" className="h-12 w-auto bg-white rounded-full p-1" />
+              <img src="/logos/ksrct_logo.webp" alt="KSRCT" loading="lazy" className="h-12 w-auto bg-white rounded-full p-1" />
             </div>
             <h3 className="text-xl font-bold mb-4">South Zone Inter-University Men's Cricket Tournament 2026-27</h3>
             <p className="text-blue-200 text-sm leading-relaxed">

@@ -6,6 +6,8 @@ import { MapPin, Navigation, Image as ImageIcon, Upload, Edit2, Trash2, Plus, Sa
 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { safeGetJSON, safeSetJSON } from "@/lib/storage";
+import { isAdminAuthenticated } from "@/lib/adminAuth";
 
 // Hardcoded venue data as per user request
 const VENUES_LIST = [
@@ -76,10 +78,7 @@ const VENUES_LIST = [
 
 const Venue = () => {
   // Venue Data State
-  const [venues, setVenues] = useState<any[]>(() => {
-    const saved = localStorage.getItem('venues_data');
-    return saved ? JSON.parse(saved) : VENUES_LIST;
-  });
+  const [venues, setVenues] = useState<any[]>(() => safeGetJSON('venues_data', VENUES_LIST));
 
   // Image State
   const [venueImages, setVenueImages] = useState<Record<number, string>>({}); // Reset images as requested
@@ -92,15 +91,15 @@ const Venue = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Check admin status
-  const isAdmin = localStorage.getItem("isAdmin") === "true";
+  const isAdmin = isAdminAuthenticated();
 
   // Persistence
   useEffect(() => {
-    localStorage.setItem('venues_data', JSON.stringify(venues));
+    safeSetJSON('venues_data', venues);
   }, [venues]);
 
   useEffect(() => {
-    localStorage.setItem('venue_images', JSON.stringify(venueImages));
+    safeSetJSON('venue_images', venueImages);
   }, [venueImages]);
 
 

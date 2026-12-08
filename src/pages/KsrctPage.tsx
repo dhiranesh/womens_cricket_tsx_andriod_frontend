@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { ExternalLink, MapPin, Globe, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ksrctBg from "@/assets/images/ksrct_bg.jpg";
-import ksrctLogo from "@/assets/logos/ksrct_logo.png";
 
 const KsrctPage = () => {
   return (
@@ -30,7 +29,7 @@ const KsrctPage = () => {
                 className="w-48 h-48 md:w-64 md:h-64 flex-shrink-0 bg-white p-4 rounded-full shadow-lg border-4 border-blue-50 flex items-center justify-center relative z-20"
               >
                 <img 
-                  src={ksrctLogo}
+                  src="/logos/ksrct_logo.webp"
                   alt="KSRCT Logo" 
                   className="w-full h-full object-contain"
                 />
@@ -60,7 +59,7 @@ const KsrctPage = () => {
                   transition={{ duration: 0.5, delay: 0.4 }}
                   className="flex flex-wrap justify-center md:justify-start gap-3"
                 >
-                  <Button className="bg-blue-600 hover:bg-blue-700" onClick={() => window.open('https://ksrct.ac.in', '_blank')}>
+                  <Button className="bg-blue-600 hover:bg-blue-700" onClick={() => window.open('https://ksrct.ac.in', '_blank', 'noopener,noreferrer')}>
                     <Globe className="mr-2 h-4 w-4" /> Visit Official Website
                   </Button>
                 </motion.div>

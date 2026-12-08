@@ -16,11 +16,12 @@ import {
     Image as ImageIcon
 } from "lucide-react";
 import { Toaster } from "@/components/ui/toaster";
+import { isAdminAuthenticated, clearAdminSession } from "@/lib/adminAuth";
 
 export default function AdminLayout() {
     const navigate = useNavigate();
     const location = useLocation();
-    const isAdmin = localStorage.getItem("isAdmin") === "true";
+    const isAdmin = isAdminAuthenticated();
 
     useEffect(() => {
         if (!isAdmin) {
@@ -29,7 +30,7 @@ export default function AdminLayout() {
     }, [isAdmin, navigate]);
 
     const handleLogout = () => {
-        localStorage.removeItem("isAdmin");
+        clearAdminSession();
         navigate("/admin/login");
     };
 

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { safeGetJSON, safeSetJSON } from '@/lib/storage';
 import {
     TEAMS, MATCHES, POINTS_TABLE, VENUES, ACCOMMODATION, FOOD_SPOTS, TRANSPORT, CONTACTS, GALLERY_IMAGES, RULES,
     type Team, type Match, type PointEntry
@@ -58,90 +59,48 @@ const INITIAL_QUICK_LINKS = [
 const QUICK_LINKS_VERSION = '2.1'; // Increment this to force cache refresh
 
 export function DataProvider({ children }: { children: React.ReactNode }) {
-    // Initialize state from localStorage or mockData
-    const [teams, setTeams] = useState<Team[]>(() => {
-        const saved = localStorage.getItem('teams');
-        return saved ? JSON.parse(saved) : TEAMS;
-    });
-
-    const [matches, setMatches] = useState<Match[]>(() => {
-        const saved = localStorage.getItem('matches');
-        return saved ? JSON.parse(saved) : MATCHES;
-    });
-
-    const [pointsTable, setPointsTable] = useState<PointEntry[]>(() => {
-        const saved = localStorage.getItem('pointsTable');
-        return saved ? JSON.parse(saved) : POINTS_TABLE;
-    });
-
-    const [venues, setVenues] = useState(() => {
-        const saved = localStorage.getItem('venues');
-        return saved ? JSON.parse(saved) : VENUES;
-    });
-
-    const [accommodation, setAccommodation] = useState(() => {
-        const saved = localStorage.getItem('accommodation');
-        return saved ? JSON.parse(saved) : ACCOMMODATION;
-    });
-
-    const [foodSpots, setFoodSpots] = useState(() => {
-        const saved = localStorage.getItem('foodSpots');
-        return saved ? JSON.parse(saved) : FOOD_SPOTS;
-    });
-
-    const [transport, setTransport] = useState(() => {
-        const saved = localStorage.getItem('transport');
-        return saved ? JSON.parse(saved) : TRANSPORT;
-    });
-
-    const [contacts, setContacts] = useState(() => {
-        const saved = localStorage.getItem('contacts');
-        return saved ? JSON.parse(saved) : CONTACTS;
-    });
-
-    const [galleryImages, setGalleryImages] = useState(() => {
-        const saved = localStorage.getItem('galleryImages');
-        return saved ? JSON.parse(saved) : GALLERY_IMAGES;
-    });
-
-    const [rules, setRules] = useState(() => {
-        const saved = localStorage.getItem('rules');
-        return saved ? JSON.parse(saved) : RULES;
-    });
+    // Initialize state from localStorage or mockData safely
+    const [teams, setTeams] = useState<Team[]>(() => safeGetJSON('teams_v2', TEAMS));
+    const [matches, setMatches] = useState<Match[]>(() => safeGetJSON('matches', MATCHES));
+    const [pointsTable, setPointsTable] = useState<PointEntry[]>(() => safeGetJSON('pointsTable', POINTS_TABLE));
+    const [venues, setVenues] = useState(() => safeGetJSON('venues', VENUES));
+    const [accommodation, setAccommodation] = useState(() => safeGetJSON('accommodation', ACCOMMODATION));
+    const [foodSpots, setFoodSpots] = useState(() => safeGetJSON('foodSpots', FOOD_SPOTS));
+    const [transport, setTransport] = useState(() => safeGetJSON('transport', TRANSPORT));
+    const [contacts, setContacts] = useState(() => safeGetJSON('contacts', CONTACTS));
+    const [galleryImages, setGalleryImages] = useState(() => safeGetJSON('galleryImages', GALLERY_IMAGES));
+    const [rules, setRules] = useState(() => safeGetJSON('rules', RULES));
 
     const [quickLinks, setQuickLinks] = useState(() => {
-        const saved = localStorage.getItem('quickLinks');
         const savedVersion = localStorage.getItem('quickLinksVersion');
-
-        // If version changed or no version saved, use fresh data
         if (savedVersion !== QUICK_LINKS_VERSION) {
-            localStorage.setItem('quickLinksVersion', QUICK_LINKS_VERSION);
-            localStorage.setItem('quickLinks', JSON.stringify(INITIAL_QUICK_LINKS));
+            try {
+                localStorage.setItem('quickLinksVersion', QUICK_LINKS_VERSION);
+            } catch {
+                // Ignore restricted storage
+            }
+            safeSetJSON('quickLinks', INITIAL_QUICK_LINKS);
             return INITIAL_QUICK_LINKS;
         }
-
-        return saved ? JSON.parse(saved) : INITIAL_QUICK_LINKS;
+        return safeGetJSON('quickLinks', INITIAL_QUICK_LINKS);
     });
 
     // Persist to localStorage whenever state changes
-    useEffect(() => localStorage.setItem('teams', JSON.stringify(teams)), [teams]);
-    useEffect(() => localStorage.setItem('matches', JSON.stringify(matches)), [matches]);
-    useEffect(() => localStorage.setItem('pointsTable', JSON.stringify(pointsTable)), [pointsTable]);
-    useEffect(() => localStorage.setItem('venues', JSON.stringify(venues)), [venues]);
-    useEffect(() => localStorage.setItem('accommodation', JSON.stringify(accommodation)), [accommodation]);
-    useEffect(() => localStorage.setItem('foodSpots', JSON.stringify(foodSpots)), [foodSpots]);
-    useEffect(() => localStorage.setItem('transport', JSON.stringify(transport)), [transport]);
-    useEffect(() => localStorage.setItem('contacts', JSON.stringify(contacts)), [contacts]);
-    useEffect(() => localStorage.setItem('galleryImages', JSON.stringify(galleryImages)), [galleryImages]);
-    useEffect(() => localStorage.setItem('rules', JSON.stringify(rules)), [rules]);
-    useEffect(() => localStorage.setItem('quickLinks', JSON.stringify(quickLinks)), [quickLinks]);
+    useEffect(() => { safeSetJSON('teams_v2', teams); }, [teams]);
+    useEffect(() => { safeSetJSON('matches', matches); }, [matches]);
+    useEffect(() => { safeSetJSON('pointsTable', pointsTable); }, [pointsTable]);
+    useEffect(() => { safeSetJSON('venues', venues); }, [venues]);
+    useEffect(() => { safeSetJSON('accommodation', accommodation); }, [accommodation]);
+    useEffect(() => { safeSetJSON('foodSpots', foodSpots); }, [foodSpots]);
+    useEffect(() => { safeSetJSON('transport', transport); }, [transport]);
+    useEffect(() => { safeSetJSON('contacts', contacts); }, [contacts]);
+    useEffect(() => { safeSetJSON('galleryImages', galleryImages); }, [galleryImages]);
+    useEffect(() => { safeSetJSON('rules', rules); }, [rules]);
+    useEffect(() => { safeSetJSON('quickLinks', quickLinks); }, [quickLinks]);
 
-    const [feedback, setFeedback] = useState<any[]>(() => {
-        const saved = localStorage.getItem('feedback');
-        return saved ? JSON.parse(saved) : [];
-    });
+    const [feedback, setFeedback] = useState<any[]>(() => safeGetJSON('feedback', []));
 
-    useEffect(() => localStorage.setItem('feedback', JSON.stringify(feedback)), [feedback]);
+    useEffect(() => { safeSetJSON('feedback', feedback); }, [feedback]);
 
     // Actions
     const addMatch = (match: Match) => {

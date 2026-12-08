@@ -2,43 +2,68 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner, toast } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { useEffect, lazy, Suspense } from "react";
 import Index from "./pages/Index";
-import MatchDetails from "./pages/MatchDetails";
-import AnnaUniversity from "./pages/AnnaUniversity";
-import KsrctPage from "./pages/KsrctPage";
-import Schedule from "./pages/Schedule";
-import Venue from "./pages/Venue";
-import Teams from "./pages/Teams";
-import Results from "./pages/Results";
-import Discover from "./pages/Discover";
-import Accommodation from "./pages/Accommodation";
-import Food from "./pages/Food";
-import Transport from "./pages/Transport";
-import Contacts from "./pages/Contacts";
-import Emergency from "./pages/Emergency";
-import Rules from "./pages/Rules";
-import Gallery from "./pages/Gallery";
-import Feedback from "./pages/Feedback";
-import Notifications from "./pages/Notifications";
+const MatchDetails = lazy(() => import("./pages/MatchDetails"));
+const AnnaUniversity = lazy(() => import("./pages/AnnaUniversity"));
+const KsrctPage = lazy(() => import("./pages/KsrctPage"));
+const Schedule = lazy(() => import("./pages/Schedule"));
+const Venue = lazy(() => import("./pages/Venue"));
+const Teams = lazy(() => import("./pages/Teams"));
+const Results = lazy(() => import("./pages/Results"));
+const Discover = lazy(() => import("./pages/Discover"));
+const Accommodation = lazy(() => import("./pages/Accommodation"));
+const Food = lazy(() => import("./pages/Food"));
+const Transport = lazy(() => import("./pages/Transport"));
+const Contacts = lazy(() => import("./pages/Contacts"));
+const Emergency = lazy(() => import("./pages/Emergency"));
+const Rules = lazy(() => import("./pages/Rules"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Feedback = lazy(() => import("./pages/Feedback"));
+const Notifications = lazy(() => import("./pages/Notifications"));
 
-import Committee from "./pages/Committee";
-import More from "./pages/More";
-import NotFound from "./pages/NotFound";
+const Committee = lazy(() => import("./pages/Committee"));
+const More = lazy(() => import("./pages/More"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 import { DataProvider } from "./context/DataContext";
-import AdminLogin from "@/pages/admin/Login";
-import AdminLayout from "@/layouts/AdminLayout";
-import AdminDashboard from "@/pages/admin/Dashboard";
-import AdminMatches from "@/pages/admin/ManageMatches";
-import AdminTeams from "@/pages/admin/ManageTeams";
-import AdminVenues from "@/pages/admin/ManageVenues";
-import AdminAnnouncements from "@/pages/admin/ManageAnnouncements";
-import AdminGallery from "@/pages/admin/ManageGallery";
-import AdminQuickLinks from "@/pages/admin/ManageQuickLinks";
-import AdminFeedback from "@/pages/admin/ManageFeedback";
+const AdminLogin = lazy(() => import("@/pages/admin/Login"));
+const AdminLayout = lazy(() => import("@/layouts/AdminLayout"));
+const AdminDashboard = lazy(() => import("@/pages/admin/Dashboard"));
+const AdminMatches = lazy(() => import("@/pages/admin/ManageMatches"));
+const AdminTeams = lazy(() => import("@/pages/admin/ManageTeams"));
+const AdminVenues = lazy(() => import("@/pages/admin/ManageVenues"));
+const AdminAnnouncements = lazy(() => import("@/pages/admin/ManageAnnouncements"));
+const AdminGallery = lazy(() => import("@/pages/admin/ManageGallery"));
+const AdminQuickLinks = lazy(() => import("@/pages/admin/ManageQuickLinks"));
+const AdminFeedback = lazy(() => import("@/pages/admin/ManageFeedback"));
 
-const queryClient = new QueryClient();
+const PageLoader = () => (
+  <div className="min-h-[60vh] flex items-center justify-center">
+    <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+  </div>
+);
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60_000,
+      gcTime: 5 * 60_000,
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+  },
+});
 
 const App = () => {
   useEffect(() => {
@@ -48,7 +73,7 @@ const App = () => {
         description: "Join our official WhatsApp group for live updates and announcements.",
         action: {
           label: "Join Now",
-          onClick: () => window.open("https://chat.whatsapp.com/your-group-invite-link", "_blank"),
+          onClick: () => window.open("https://chat.whatsapp.com/your-group-invite-link", "_blank", "noopener,noreferrer"),
         },
         duration: 10000, 
       });
@@ -64,6 +89,8 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <ScrollToTop />
+          <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/schedule" element={<Schedule />} />
@@ -102,6 +129,7 @@ const App = () => {
 
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </BrowserRouter>
       </DataProvider>
     </TooltipProvider>
