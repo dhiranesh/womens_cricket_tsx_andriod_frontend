@@ -50,7 +50,7 @@ const More = () => {
           More Options
         </h1>
 
-        <div className="space-y-3">
+        <div className="card-stack">
           {menuItems.map((item) => (
             <Link key={item.path} to={item.path}>
               <Card className="glass-card p-4 hover:shadow-lg hover:shadow-primary/5 transition-all group border-border/60">

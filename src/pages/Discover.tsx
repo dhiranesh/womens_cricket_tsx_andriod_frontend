@@ -102,7 +102,7 @@ const Discover = () => {
                 </p>
 
                 {/* Places List */}
-                <div className="space-y-6">
+                <div className="card-stack">
                     {places.map((place) => (
                         <Card key={place.id} className="glass-card overflow-hidden flex flex-col md:flex-row hover:shadow-lg transition-shadow bg-white/50 backdrop-blur-md">
                             {/* Place Image */}

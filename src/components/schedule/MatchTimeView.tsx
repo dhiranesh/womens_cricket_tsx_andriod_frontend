@@ -129,7 +129,7 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
                     <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">{matches.length} Matches</span>
                 </h3>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {matches.map((match) => (
                         <div
                             key={match.id}

@@ -77,7 +77,7 @@ const Committee = () => {
                  <div className="h-px flex-1 bg-border/60"></div>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
                 <MemberCard 
                     name="Convener Committee"
                     role="Chief Patron"
@@ -105,7 +105,7 @@ const Committee = () => {
                  <div className="h-px flex-1 bg-border/60"></div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <MemberCard 
                     name="Dr. N. Gobi"
                     role="Organizing Chairman"
@@ -138,7 +138,7 @@ const Committee = () => {
                  <div className="h-px flex-1 bg-border/60"></div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
                  <MemberCard 
                     name="Thiru R. Srinivasan"
                     role="Local Organizing Chairman"
@@ -208,7 +208,7 @@ const Committee = () => {
                 <div className="h-px flex-1 bg-border/60"></div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <MemberCard
                     name="Dr. Rajan C"
                     role="Registration & Reception Committee"

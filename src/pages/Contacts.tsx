@@ -88,9 +88,9 @@ const Contacts = () => {
 
         <div>
           <h2 className="text-lg font-bold text-foreground mb-4 font-serif">Organizing Committee</h2>
-          <div className="space-y-3">
+          <div className="card-stack">
             {organizingCommittee.map((contact) => (
-              <div key={contact.phone} className="glass-card p-4 hover:border-primary/40 transition-colors">
+              <div key={contact.phone} className="glass-card p-4">
                 <ContactCard contact={contact} />
               </div>
             ))}
@@ -99,9 +99,9 @@ const Contacts = () => {
 
         <div>
           <h2 className="text-lg font-bold text-foreground mb-4 font-serif">Support Services</h2>
-          <div className="space-y-3">
+          <div className="card-stack">
             {supportServices.map((contact) => (
-              <div key={contact.phone} className="glass-card p-4 hover:border-secondary/40 transition-colors">
+              <div key={contact.phone} className="glass-card p-4">
                 <ContactCard contact={contact} />
               </div>
             ))}

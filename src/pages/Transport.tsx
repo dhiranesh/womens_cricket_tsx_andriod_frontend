@@ -50,7 +50,7 @@ const Transport = () => {
           <h2 className="text-lg font-bold text-foreground font-serif">Transportation Arrangements</h2>
           <div className="grid gap-4 md:grid-cols-1">
             {transportArrangements.map((item, index) => (
-              <Card key={index} className="glass-card p-4 hover:border-primary/40 transition-colors overflow-hidden">
+              <Card key={index} className="glass-card p-4 overflow-hidden">
                 <div className="flex items-start gap-4 z-10 relative">
                   <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                     {item.icon}

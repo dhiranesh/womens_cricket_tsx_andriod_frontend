@@ -25,7 +25,7 @@ const Notifications = () => {
           <h1 className="text-3xl font-bold text-gray-900">Notifications</h1>
         </div>
 
-        <div className="space-y-4 max-w-4xl mx-auto">
+        <div className="card-stack max-w-4xl mx-auto">
           {notifications.map((notification) => (
             <Card key={notification.id} className="border-l-4 border-l-blue-500 shadow-sm hover:shadow-md transition-shadow">
               <CardContent className="p-6">

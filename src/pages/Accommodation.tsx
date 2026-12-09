@@ -202,12 +202,12 @@ const Accommodation = () => {
           </div>
         </Card>
 
-        <div className="space-y-8">
+        <div className="card-stack">
           <div>
             <h2 className="text-xl font-bold font-serif text-foreground mb-4 pl-1 border-l-4 border-amber-500">
               Managers Accommodation
             </h2>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {accommodations
                 .filter(acc => acc.type.includes("Managers"))
                 .map((acc) => (
@@ -220,7 +220,7 @@ const Accommodation = () => {
             <h2 className="text-xl font-bold font-serif text-foreground mb-4 pl-1 border-l-4 border-primary">
               Participants Accommodation
             </h2>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {accommodations
                 .filter(acc => !acc.type.includes("Managers"))
                 .map((acc) => (
@@ -230,7 +230,7 @@ const Accommodation = () => {
           </div>
         </div>
 
-        <div className="mt-8 space-y-6">
+        <div className="mt-8 card-stack">
           <Card className="glass-card p-6 border-red-500/20 bg-red-500/5">
             <h2 className="text-xl font-bold font-serif text-red-700 mb-4 flex items-center gap-2">
               <Building className="h-5 w-5" />

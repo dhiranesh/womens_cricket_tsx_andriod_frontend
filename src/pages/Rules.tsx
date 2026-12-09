@@ -176,7 +176,7 @@ const Rules = () => {
           </p>
         </Card>
 
-        <Accordion type="single" collapsible className="w-full space-y-3">
+        <Accordion type="single" collapsible className="w-full card-stack">
           {displayRules.map((section) => (
             <AccordionItem
               key={section.id}

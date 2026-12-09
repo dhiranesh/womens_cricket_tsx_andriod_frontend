@@ -22,31 +22,31 @@ import { motion } from "framer-motion";
 const TournamentQuickLinks = () => {
   const quickLinks = [
     // Match Information - Blue/Cyan Theme
-    { label: "Match Schedule", path: "/schedule", icon: CalendarDays, color: "text-blue-600", bg: "bg-blue-100", border: "group-hover:border-blue-500/50" },
-    { label: "Results & Points", path: "/results", icon: Trophy, color: "text-blue-600", bg: "bg-blue-100", border: "group-hover:border-blue-500/50" },
-    { label: "Venue & Ground", path: "/venue", icon: MapPin, color: "text-cyan-600", bg: "bg-cyan-100", border: "group-hover:border-cyan-500/50" },
-    { label: "Teams", path: "/teams", icon: Users, color: "text-indigo-600", bg: "bg-indigo-100", border: "group-hover:border-indigo-500/50" },
+    { label: "Match Schedule", path: "/schedule", icon: CalendarDays, color: "text-blue-600", bg: "bg-blue-100" },
+    { label: "Results & Points", path: "/results", icon: Trophy, color: "text-blue-600", bg: "bg-blue-100" },
+    { label: "Venue & Ground", path: "/venue", icon: MapPin, color: "text-cyan-600", bg: "bg-cyan-100" },
+    { label: "Teams", path: "/teams", icon: Users, color: "text-indigo-600", bg: "bg-indigo-100" },
 
     // Logistics - Amber/Orange Theme
-    { label: "Accommodation", path: "/accommodation", icon: Hotel, color: "text-amber-600", bg: "bg-amber-100", border: "group-hover:border-amber-500/50" },
-    { label: "Food & Dining", path: "/food", icon: Utensils, color: "text-orange-600", bg: "bg-orange-100", border: "group-hover:border-orange-500/50" },
-    { label: "Transport", path: "/transport", icon: Bus, color: "text-yellow-600", bg: "bg-yellow-100", border: "group-hover:border-yellow-500/50" },
+    { label: "Accommodation", path: "/accommodation", icon: Hotel, color: "text-amber-600", bg: "bg-amber-100" },
+    { label: "Food & Dining", path: "/food", icon: Utensils, color: "text-orange-600", bg: "bg-orange-100" },
+    { label: "Transport", path: "/transport", icon: Bus, color: "text-yellow-600", bg: "bg-yellow-100" },
     
     // Contacts & Emergency - Red/Rose Theme
-    { label: "Contacts", path: "/contacts", icon: Phone, color: "text-rose-600", bg: "bg-rose-100", border: "group-hover:border-rose-500/50" },
-    { label: "Emergency", path: "/emergency", icon: AlertTriangle, color: "text-red-600", bg: "bg-red-100", border: "group-hover:border-red-500/50" },
+    { label: "Contacts", path: "/contacts", icon: Phone, color: "text-rose-600", bg: "bg-rose-100" },
+    { label: "Emergency", path: "/emergency", icon: AlertTriangle, color: "text-red-600", bg: "bg-red-100" },
 
     // Info & Gallery - Purple/Pink Theme
-    { label: "Rules & Guidelines", path: "/rules", icon: BookOpen, color: "text-purple-600", bg: "bg-purple-100", border: "group-hover:border-purple-500/50" },
-    { label: "Gallery", path: "/gallery", icon: ImageIcon, color: "text-pink-600", bg: "bg-pink-100", border: "group-hover:border-pink-500/50" },
-    { label: "Feedback", path: "/feedback", icon: MessageSquare, color: "text-fuchsia-600", bg: "bg-fuchsia-100", border: "group-hover:border-fuchsia-500/50" },
+    { label: "Rules & Guidelines", path: "/rules", icon: BookOpen, color: "text-purple-600", bg: "bg-purple-100" },
+    { label: "Gallery", path: "/gallery", icon: ImageIcon, color: "text-pink-600", bg: "bg-pink-100" },
+    { label: "Feedback", path: "/feedback", icon: MessageSquare, color: "text-fuchsia-600", bg: "bg-fuchsia-100" },
   ];
 
   const organizerLinks = [
     // Organizers - Slate/Gray Theme
-    { label: "Anna University", path: "/anna-university", icon: Building2, color: "text-slate-700", bg: "bg-slate-200", border: "group-hover:border-slate-500/50" },
-    { label: "KSRCT", path: "/ksrct", icon: Building2, color: "text-slate-700", bg: "bg-slate-200", border: "group-hover:border-slate-500/50" },
-    { label: "Organizing Committee", path: "/committee", icon: Users, color: "text-slate-700", bg: "bg-slate-200", border: "group-hover:border-slate-500/50" },
+    { label: "Anna University", path: "/anna-university", icon: Building2, color: "text-slate-700", bg: "bg-slate-200" },
+    { label: "KSRCT", path: "/ksrct", icon: Building2, color: "text-slate-700", bg: "bg-slate-200" },
+    { label: "Organizing Committee", path: "/committee", icon: Users, color: "text-slate-700", bg: "bg-slate-200" },
   ];
 
   return (
@@ -89,7 +89,7 @@ const TournamentQuickLinks = () => {
         </motion.div>
 
         {/* Organizers Section (Centered Row) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {organizerLinks.map((link, index) => (
              <motion.div
                 key={link.label}
@@ -100,7 +100,7 @@ const TournamentQuickLinks = () => {
                 className="h-full"
               >
                 <Link to={link.path} className="block h-full group">
-                  <div className={`h-full bg-white/40 dark:bg-black/20 hover:bg-white/60 dark:hover:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10 ${link.border} p-6 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-md flex flex-row items-center justify-center gap-4 text-left`}>
+                  <div className="interactive-box h-full bg-white/40 dark:bg-black/20 hover:bg-white/60 dark:hover:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10 p-6 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-md flex flex-row items-center justify-center gap-4 text-left">
                     <div className={`p-4 rounded-full group-hover:scale-110 transition-all duration-300 ${link.bg}`}>
                       <link.icon className={`w-8 h-8 ${link.color}`} />
                     </div>
@@ -129,7 +129,7 @@ const TournamentQuickLinks = () => {
                 transition={{ delay: index * 0.05 }}
               >
                 <Link to={link.path} className="block h-full group">
-                  <div className={`h-full bg-white/40 dark:bg-black/20 hover:bg-white/60 dark:hover:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10 ${link.border} p-4 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-md flex flex-col items-center justify-center gap-3 text-center min-h-[120px]`}>
+                  <div className="interactive-box h-full bg-white/40 dark:bg-black/20 hover:bg-white/60 dark:hover:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10 p-4 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-md flex flex-col items-center justify-center gap-3 text-center min-h-[120px]">
                     <div className={`p-3 rounded-full group-hover:scale-110 transition-all duration-300 ${link.bg}`}>
                       <link.icon className={`w-6 h-6 ${link.color}`} />
                     </div>

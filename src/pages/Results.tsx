@@ -79,7 +79,7 @@ const Results = () => {
             </Card>
           </TabsContent>
 
-          <TabsContent value="results" className="space-y-3">
+          <TabsContent value="results" className="card-stack">
             {completedMatches.length > 0 ? (
               completedMatches.map((match) => (
                 <MatchCard key={match.id} match={match} />

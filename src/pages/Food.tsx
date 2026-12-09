@@ -76,7 +76,7 @@ const Food = () => {
             <TabsTrigger value="nearby" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground py-2.5 rounded-lg font-semibold transition-all">Nearby Places</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="official" className="space-y-3">
+          <TabsContent value="official" className="card-stack">
             <Card className="p-4 bg-orange-500/10 border-orange-500/20 backdrop-blur-sm">
               <h3 className="font-bold text-orange-700 mb-2 flex items-center gap-2">
                 <AlertCircle className="h-4 w-4" /> Important Information
@@ -89,7 +89,7 @@ const Food = () => {
             </Card>
 
             {mealTimings.map((meal) => (
-              <Card key={meal.meal} className="glass-card p-4 hover:border-primary/40 transition-colors">
+              <Card key={meal.meal} className="glass-card p-4">
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="font-bold text-foreground font-serif">{meal.meal}</h3>
                 </div>
@@ -145,7 +145,7 @@ const Food = () => {
             </Card>
           </TabsContent>
 
-          <TabsContent value="nearby" className="space-y-3">
+          <TabsContent value="nearby" className="card-stack">
             {nearbyRestaurants.map((restaurant) => (
               <a
                 key={restaurant.id}
@@ -154,7 +154,7 @@ const Food = () => {
                 rel="noopener noreferrer"
                 className="block group"
               >
-                <Card className="glass-card p-4 hover:border-secondary/40 transition-colors group-hover:bg-secondary/5">
+                <Card className="glass-card p-4 group-hover:bg-secondary/5">
                   <div className="flex items-start justify-between mb-2">
                     <div>
                       <h3 className="font-bold text-foreground font-serif group-hover:text-primary transition-colors">{restaurant.name}</h3>

@@ -98,7 +98,7 @@ const Schedule = () => {
             <TabsTrigger value="pools" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground py-2.5 rounded-lg font-semibold transition-all">Pools</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="upcoming" className="space-y-4">
+          <TabsContent value="upcoming" className="card-stack">
             {scheduleMatches.map((match) => (
               <div key={match.id} className="relative overflow-hidden rounded-xl glass-card border border-border/50 shadow-sm hover:shadow-md transition-all duration-300 group">
                 <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
@@ -206,7 +206,7 @@ const Schedule = () => {
             ))}
           </TabsContent>
 
-          <TabsContent value="match-time" className="space-y-3">
+          <TabsContent value="match-time" className="card-stack">
             <MatchTimeView scheduleMatches={scheduleMatches} />
           </TabsContent>
 

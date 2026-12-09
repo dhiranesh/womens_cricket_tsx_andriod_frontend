@@ -148,9 +148,9 @@ const Emergency = () => {
             <h2 className="text-xl font-bold text-foreground">Ambulance Services</h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="card-stack">
             {ambulanceServices.map((service) => (
-              <Card key={service.name} className="glass-card p-4 hover:border-destructive/30 transition-all">
+              <Card key={service.name} className="glass-card p-4">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 bg-destructive rounded-full flex items-center justify-center shadow-sm text-white">
                     <Ambulance className="h-6 w-6" />
@@ -185,9 +185,9 @@ const Emergency = () => {
             <h2 className="text-xl font-bold text-foreground">Local Hospitals</h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="card-stack">
             {localHospitals.map((hospital) => (
-              <Card key={hospital.name} className="glass-card p-4 hover:border-primary/30 transition-all">
+              <Card key={hospital.name} className="glass-card p-4">
                 <div className="space-y-3">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">

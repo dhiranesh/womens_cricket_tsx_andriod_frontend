@@ -47,7 +47,7 @@
     --input: 214 32% 91%;
     --ring: 49 97% 50%; /* Ring focus color is now CSK Yellow */
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
     /* Sidebar - keeping consistent with primary theme */
     --sidebar-background: 212 100% 31%; /* Deep Blue sidebar */
@@ -120,13 +120,24 @@
   }
   
   .glass-card {
-    @apply bg-card/60 backdrop-blur-lg border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.01] hover:bg-card/80;
+    @apply rounded-lg bg-card/60 backdrop-blur-lg border border-white/20 shadow-lg hover:shadow-xl transition-colors duration-300 hover:bg-card/80;
+  }
+
+  .card-stack {
+    @apply flex flex-col gap-4;
   }
 
   /* Premium Gradients */
   .bg-gradient-csk {
     @apply bg-gradient-to-r from-[hsl(49,97%,50%)] via-[hsl(12,86%,49%)] to-[hsl(212,100%,31%)];
   }
+}
+
+/* Keep card outlines consistent while preventing hover scaling from changing gaps. */
+.glass-card:hover,
+.site-card:hover,
+.interactive-box:hover {
+  border-color: hsl(var(--primary) / 0.45);
 }
 
 @layer utilities {

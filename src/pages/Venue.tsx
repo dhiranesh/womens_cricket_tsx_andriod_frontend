@@ -203,9 +203,9 @@ const Venue = () => {
           />
         )}
 
-        <div className="space-y-6">
+        <div className="card-stack">
           {venues.map((venue) => (
-            <Card key={venue.id} className="glass-card overflow-hidden group hover:border-primary/50 transition-all duration-300 relative">
+            <Card key={venue.id} className="glass-card overflow-hidden group relative">
 
               {/* Admin Actions (Delete/Edit buttons) -- Only show if NOT editing currently? Or always? */}
               {isAdmin && editingId !== venue.id && (
