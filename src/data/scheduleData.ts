@@ -146,6 +146,6 @@ export const MATCHES = [
 ];
 
 export const SESSIONS = [
-    { id: "Morning", label: "Morning", time: "7:30 AM", icon: Sun },
-    { id: "Afternoon", label: "Afternoon", time: "12:30 PM", icon: Sunset },
+    { id: "Morning", label: "Morning", time: "8:00 AM - 11:00 AM", icon: Sun },
+    { id: "Afternoon", label: "Afternoon", time: "1:00 PM - 4:00 PM", icon: Sunset },
 ];

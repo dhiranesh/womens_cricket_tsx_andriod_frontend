@@ -32,8 +32,9 @@ const instructions = [
 ];
 
 const coordinators = [
-  { name: "Mr. M.R. Sibi", phone: "9994920190" },
-  { name: "Mr. D. Dhanasekaran", phone: "9698691234" }
+  { name: "Dr. Senthil Raja P", role: "Transport Committee In-charge (AIML)", phone: "" },
+  { name: "Mr. M.R. Sibi", role: "Transport Coordinator (Station/Bus Stand Pick-up)", phone: "9994920190" },
+  { name: "Mr. D. Dhanasekaran", role: "Transport Coordinator (Station/Bus Stand Pick-up)", phone: "9698691234" }
 ];
 
 const Transport = () => {
@@ -108,19 +109,21 @@ const Transport = () => {
             <Phone className="h-5 w-5 text-primary" />
             Transport In-charges
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {coordinators.map((coordinator, index) => (
               <Card key={index} className="glass-card p-4 flex flex-col justify-between">
                 <div>
                   <h3 className="font-bold text-foreground text-lg">{coordinator.name}</h3>
-                  <p className="text-sm text-muted-foreground mb-4">Transport Coordinator</p>
+                  <p className="text-sm text-muted-foreground mb-4">{coordinator.role}</p>
                 </div>
-                <Button variant="outline" className="w-full group hover:border-primary/50" asChild>
-                  <a href={`tel:+91${coordinator.phone}`}>
-                    <Phone className="h-4 w-4 mr-2 group-hover:text-primary transition-colors" />
-                    {coordinator.phone}
-                  </a>
-                </Button>
+                {coordinator.phone && (
+                  <Button variant="outline" className="w-full group hover:border-primary/50" asChild>
+                    <a href={`tel:+91${coordinator.phone}`}>
+                      <Phone className="h-4 w-4 mr-2 group-hover:text-primary transition-colors" />
+                      {coordinator.phone}
+                    </a>
+                  </Button>
+                )}
               </Card>
             ))}
           </div>

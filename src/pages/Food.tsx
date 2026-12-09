@@ -112,6 +112,37 @@ const Food = () => {
                 </div>
               </Card>
             ))}
+
+            <Card className="glass-card p-4 border-primary/20 bg-primary/5">
+              <h3 className="font-bold text-foreground font-serif mb-2">Food & Refreshment Committee</h3>
+              <p className="text-sm text-foreground/80 mb-3">
+                <strong>Incharge:</strong> Dr. Ayyappadasan G (HoD - FT) & Dr. Mugilan D (HoD - VLSI)
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-muted-foreground">
+                <div>
+                  <p className="font-semibold text-foreground mb-1">Faculty Coordinators</p>
+                  <ul className="space-y-0.5">
+                    <li>1. Dr. Venkatesan T – EEE</li>
+                    <li>2. Mr. Jayamani S – ECE</li>
+                    <li>3. Mr. Baskar S – VLSI</li>
+                    <li>4. Dr. Balasubramani K – FT</li>
+                    <li>5. Mr. Kalai Rajan P – FT</li>
+                    <li>6. Mr. Ahamed Ibrahim S – FT</li>
+                    <li>7. Dr. Nandagopal K R – TXT</li>
+                    <li>8. Dr. Tamizharasan D – Maths</li>
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-semibold text-foreground mb-1">Staff Members</p>
+                  <ul className="space-y-0.5">
+                    <li>1. Mr. Manikandan P – Mech</li>
+                    <li>2. Mr. Murugesan N – Mech</li>
+                    <li>3. Mr. Mohankumar C – Civil</li>
+                    <li>4. Mr. Ramasamy P – EEE</li>
+                  </ul>
+                </div>
+              </div>
+            </Card>
           </TabsContent>
 
           <TabsContent value="nearby" className="space-y-3">

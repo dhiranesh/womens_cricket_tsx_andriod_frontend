@@ -42,7 +42,7 @@ export default function AboutSection() {
                             <div className="bg-purple-50 p-2 rounded-full text-purple-600"><Users className="h-5 w-5" /></div>
                             <div>
                                 <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Teams</p>
-                                <p className="font-medium">50+ Universities</p>
+                                <p className="font-medium">142 Universities</p>
                             </div>
                         </div>
                     </div>

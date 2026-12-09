@@ -198,6 +198,83 @@ const Committee = () => {
             </div>
         </section>
 
+        {/* Functional Committees */}
+        <section className="space-y-8">
+            <div className="flex items-center gap-4">
+                <div className="h-px flex-1 bg-border/60"></div>
+                <h2 className="text-xl font-serif font-bold text-foreground flex items-center gap-2">
+                    <Shield className="w-5 h-5 text-accent" /> Tournament Functional Committees
+                </h2>
+                <div className="h-px flex-1 bg-border/60"></div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <MemberCard
+                    name="Dr. Rajan C"
+                    role="Registration & Reception Committee"
+                    affiliation="AIML & Anna University Officials — Eligibility verification, ID cards, Help Desk, 24x7 schedule & App"
+                    icon={BookOpen}
+                />
+                <MemberCard
+                    name="Dr. Senthil Raja P"
+                    role="Transport Committee"
+                    affiliation="AIML & Team Members — Station/bus stand pickup & drop, campus & ground transport, EV arrangements"
+                    icon={User}
+                />
+                <MemberCard
+                    name="Dr. Karthik A"
+                    role="Accommodation Committee (Players & Managers)"
+                    affiliation="Nano, Team Members & Boys Hostel Students — Hostel allocation, bedding, monitoring & 10 Girls Hostel rooms for managers"
+                    icon={User}
+                />
+                <MemberCard
+                    name="Dr. Rajkumar S & Mr. Poovarasan R"
+                    role="Officials & VIPs Accommodation Committee"
+                    affiliation="CSE & ECE — Accommodation & hospitality for managers, umpires, referees, observers & guests"
+                    icon={Award}
+                />
+                <MemberCard
+                    name="Dr. Ayyappadasan G & Dr. Mugilan D"
+                    role="Food & Refreshment Committee (Incharge)"
+                    affiliation="HoD - FT & HoD - VLSI — Breakfast, lunch, dinner, refreshments, daily food tokens & mess coordination"
+                    icon={Star}
+                    highlight
+                />
+            </div>
+
+            <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+                <CardContent className="p-6 space-y-5">
+                    <h3 className="text-lg font-serif font-bold text-foreground">
+                        Food & Refreshment Committee — Coordinators & Staff
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div>
+                            <p className="font-semibold text-primary mb-2">Faculty Coordinators</p>
+                            <ol className="list-decimal pl-5 space-y-1 text-muted-foreground">
+                                <li>Dr. Venkatesan T – EEE</li>
+                                <li>Mr. Jayamani S – ECE</li>
+                                <li>Mr. Baskar S – VLSI</li>
+                                <li>Dr. Balasubramani K – FT</li>
+                                <li>Mr. Kalai Rajan P – FT</li>
+                                <li>Mr. Ahamed Ibrahim S – FT</li>
+                                <li>Dr. Nandagopal K R – TXT</li>
+                                <li>Dr. Tamizharasan D – Maths</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <p className="font-semibold text-primary mb-2">Staff Members</p>
+                            <ol className="list-decimal pl-5 space-y-1 text-muted-foreground">
+                                <li>Mr. Manikandan P – Mech</li>
+                                <li>Mr. Murugesan N – Mech</li>
+                                <li>Mr. Mohankumar C – Civil</li>
+                                <li>Mr. Ramasamy P – EEE</li>
+                            </ol>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+        </section>
+
       </div>
     </AppLayout>
   );

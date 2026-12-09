@@ -69,6 +69,24 @@ const Contacts = () => {
         </h1>
 
         <div>
+          <h2 className="text-lg font-bold text-foreground mb-4 font-serif">Official WhatsApp Group</h2>
+          <div className="glass-card p-4 border-emerald-500/30 bg-emerald-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="font-semibold text-foreground">SZIU Cricket Men 2026–27 Official Group</p>
+              <p className="text-xs text-muted-foreground">For daily venue updates, fixtures & official announcements</p>
+            </div>
+            <a
+              href="https://chat.whatsapp.com/HEJ7diAJAc12i0IzdfeCm7?s=cl&p=a&iam=2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition-colors"
+            >
+              Join WhatsApp Group
+            </a>
+          </div>
+        </div>
+
+        <div>
           <h2 className="text-lg font-bold text-foreground mb-4 font-serif">Organizing Committee</h2>
           <div className="space-y-3">
             {organizingCommittee.map((contact) => (
