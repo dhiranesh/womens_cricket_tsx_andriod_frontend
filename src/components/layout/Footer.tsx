@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
+import footerBanner from "@/assets/footer-cricket-banner.png";
 
 const Footer = () => {
   return (
@@ -7,7 +8,7 @@ const Footer = () => {
       {/* Background Image Overlay */}
       <div className="absolute inset-0 opacity-10">
         <img 
-          src="/images/footer_bg.webp" 
+          src={footerBanner}
           alt="Background" 
           loading="lazy"
           decoding="async"
